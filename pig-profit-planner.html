@@ -198,6 +198,26 @@ details.grp[open] summary::after{content:"–"}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
 /* v3 additions: sows, jobs, feed, report, print */
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--forest);color:var(--on-forest);font-size:11px;font-weight:700;margin-left:auto}
+.badge.late{background:var(--maize);color:#fff}
+.tabicon{position:relative;display:inline-flex}
+.tabicon .badge{position:absolute;top:-6px;right:-14px;margin:0;min-width:18px;height:18px;font-size:10px;padding:0 5px}
+.st{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:11px;font-size:13px;font-weight:800;flex-shrink:0;line-height:1}
+.st-done{background:var(--forest);color:var(--on-forest)}
+.st-late{background:var(--maize);color:#fff}
+.st-due{border:2px solid var(--forest);color:var(--forest)}
+.st-up{border:2px solid var(--plan)}
+.littercard{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.checklist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);min-height:48px}
+.checklist li:first-child{border-top:0}
+.checklist .ct{flex:1;min-width:0;display:flex;flex-direction:column}
+.checklist .ct small{color:var(--muted);font-size:12px}
+.checklist li.done .ct b{color:var(--muted);font-weight:600}
+.checklist li.formrow{display:block}
+.doneform{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px;margin:6px 0;border:2px solid var(--forest);border-radius:8px;background:var(--sage)}
+@media (min-width:600px){.doneform{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.doneform .btnrow{grid-column:1/-1}}
+.job .dt .st{margin:0 auto}
 :root{--alert:#c2410c}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--alert:#fb923c}}
 :root[data-theme="dark"]{--alert:#fb923c}
@@ -248,6 +268,7 @@ details.grp[open] summary::after{content:"–"}
     <a class="logbtn edit-only" href="#log"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log what happened</a>
     <nav aria-label="Main">
       <a href="#home" data-nav="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a>
+      <a href="#care" data-nav="care"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>Care tracker<span class="badge" data-badge hidden></span></a>
       <a href="#sows" data-nav="sows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Sow cards</a>
       <a href="#timeline" data-nav="timeline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 18h9"/></svg>Timeline</a>
       <a href="#feed" data-nav="feed"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1 4H7zM7 7l1 14h8l1-14"/></svg>Feed stock</a>
@@ -263,9 +284,9 @@ details.grp[open] summary::after{content:"–"}
 
   <nav class="tabbar" aria-label="Main">
     <a href="#home" data-nav="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a>
-    <a href="#sows" data-nav="sows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Sows</a>
+    <a href="#care" data-nav="care" class="tabcare"><span class="tabicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg><span class="badge" data-badge hidden></span></span>Care</a>
     <a href="#log" data-nav="log" class="plus edit-only" aria-label="Log what happened"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.5"><path d="M12 5v14M5 12h14"/></svg></span></a>
-    <a href="#money" data-nav="money"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/></svg>Money</a>
+    <a href="#sows" data-nav="sows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Sows</a>
     <a href="#more" data-nav="more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</a>
   </nav>
   <div class="toast" id="toast" role="status" hidden></div>
@@ -453,55 +474,216 @@ function actuals(H){
 const cumTo = (arr,m) => arr.slice(0,m+1).reduce((a,b)=>a+b,0);
 function expenseCat(e){ return e.type==="feed" ? "Feed" : e.type==="ai" ? "AI" : (e.cat||"Other"); }
 
-/* ================= Sow jobs (reminders) ================= */
-function doneKeys(){ const s=new Set(); EVENTS.forEach(e=>{ if(e.type==="done") s.add(e.key); }); return s; }
+/* ================= Care tracker: schedule from the Piggery Daily Care Manual ================= */
+// from/to = days after the anchor date (birth, AI or weaning). The job is "due" from `from`, "late" after `to`.
+const CARE = [
+  {id:"iron",     grp:"litter", title:"Iron injection",            from:1,  to:3,  health:true, handling:true, hint:"Iron dextran into the neck muscle, 100–200 mg, product and dose from the vet"},
+  {id:"teeth",    grp:"litter", title:"Clip needle teeth",         from:1,  to:3,  handling:true, hint:"Only the sharp tips of the 8 needle teeth, never down to the gum"},
+  {id:"tail",     grp:"litter", title:"Tail docking",              from:1,  to:3,  health:true, handling:true, hint:"Clean, disinfected tools; check the wound daily"},
+  {id:"vit",      grp:"litter", title:"Vitamin injection",         from:1,  to:3,  health:true, handling:true, hint:"Product and dose from the vet"},
+  {id:"notch",    grp:"litter", title:"Ear notching or tags",      from:1,  to:3,  handling:true, hint:"Right ear = litter number, left ear = piglet number"},
+  {id:"iron2",    grp:"litter", title:"Second iron injection",     from:14, to:21, health:true, hint:"Week 2–3"},
+  {id:"creep",    grp:"litter", title:"Start creep feed",          from:14, to:21, hint:"Starter recipe, a little fresh each day, away from the sow"},
+  {id:"castrate", grp:"litter", title:"Castrate male piglets",     from:14, to:28, health:true, hint:"Week 2–4, not males kept for breeding. Check wounds daily."},
+  {id:"hc",       grp:"preg",   title:"Watch for return to heat",  from:18, to:24, hint:"If she comes back on heat, she isn't pregnant: call the AI technician"},
+  {id:"feedup",   grp:"preg",   title:"Raise her feed slightly",   from:85, to:90, hint:"For the last stretch of pregnancy"},
+  {id:"dwsow",    grp:"preg",   title:"Deworm the sow",            from:85, to:95, health:true, hint:"If the vet advises it"},
+  {id:"pen",      grp:"preg",   title:"Clean farrowing pen, move her in", from:107, to:110, hint:"Clean, disinfect, let it dry, clean dry bedding"},
+  {id:"deworm",   grp:"herd",   title:"Deworm all pigs",           every:91,  first:91, health:true, hint:"Vet's product and dose. Record the date per pen."},
+  {id:"vac_csf",  grp:"vacc",   title:"Vaccinate: Classical Swine Fever", every:365, first:14, health:true, hint:"Confirm the plan with your vet"},
+  {id:"vac_ery",  grp:"vacc",   title:"Vaccinate: Erysipelas",     every:182, first:14, health:true, hint:"Confirm the plan with your vet"},
+  {id:"vac_parvo",grp:"vacc",   title:"Vaccinate sows: Parvovirus",every:182, first:14, health:true, hint:"Before breeding. Confirm with your vet."},
+  {id:"w_clean",  grp:"weekly", title:"Deep-clean one concrete pen", every:7, first:7, hint:"Scrub, rinse, disinfect, let it dry"},
+  {id:"w_foot",   grp:"weekly", title:"Refresh the footbath",      every:7,  first:7, hint:"Sooner if muddy"},
+  {id:"w_feed",   grp:"weekly", title:"Count feed bags",           every:7,  first:7, hint:"Tell Victor at one week's supply"},
+  {id:"w_rats",   grp:"weekly", title:"Check for rats, reset traps", every:7, first:7},
+  {id:"w_fence",  grp:"weekly", title:"Check walls, gates, latches and roof", every:7, first:7},
+  {id:"m_weigh",  grp:"monthly",title:"Weigh a sample of growers", every:30, first:30, hint:"Record it"},
+  {id:"m_litter", grp:"monthly",title:"Check deep litter, replace if wet", every:30, first:30},
+  {id:"m_kit",    grp:"monthly",title:"Check medicine and first-aid kit", every:30, first:30, hint:"Replace used or expired items"},
+  {id:"m_records",grp:"monthly",title:"Go through the record book", every:30, first:30},
+];
+const CARE_BY = Object.fromEntries(CARE.map(c=>[c.id,c]));
+const CARE_GROUPS = {litter:"Piglets, after birth", preg:"Sows, after AI", herd:"Deworming", vacc:"Vaccinations", weekly:"Every week", monthly:"Every month"};
+const careOn = id => !((P.care||{}).off||{})[id];
+const careEvery = c => +(((P.care||{}).every||{})[c.id]) || c.every;
+
+function doneMap(){ const m=new Map(); EVENTS.forEach(e=>{ if(e.type==="done") m.set(e.key,e); }); return m; }
+function doneKeys(){ return doneMap(); }
+function jobStatus(from, to, doneEv){
+  if(doneEv) return "done";
+  const t=todayISO();
+  if(t<from) return "upcoming";
+  return t>to ? "late" : "due";
+}
+// Jobs for one sow, from her latest AI / litter / weaning record.
 function sowState(s, done){
-  done = done || doneKeys();
+  done = done || doneMap();
   if(s.status==="culled") return {status:"Culled or sold", tasks:[], cls:"muted"};
   const evs=EVENTS.filter(e=>sowKey(e.sow)===s.tag && ["ai","litter","weaned"].includes(e.type))
     .sort((a,b)=>(a.date||"").localeCompare(b.date||"") || (a.createdAt||0)-(b.createdAt||0));
-  const last=evs[evs.length-1], tasks=[], weanDays=Math.round(P.weanAge*MONTH_DAYS);
-  const today=todayISO();
-  // Jobs drop off once they no longer matter (o.until), e.g. a heat check long after AI.
-  const T=(key,title,due,o={})=>{ if(!done.has(key) && !(o.until && today>o.until)) tasks.push({key,title,due,sow:s.tag,...o}); };
+  const last=evs[evs.length-1], tasks=[], weanDays=Math.round(P.weanAge*MONTH_DAYS), today=todayISO();
+  const add=(key,title,due,o={})=>{ if(done.has(key) || (o.until && today>o.until)) return; tasks.push({key,title,due,sow:s.tag,lateAfter:o.lateAfter||due,...o}); };
+  const fromCare=(anchor, grp, prefix, until)=>CARE.filter(c=>c.grp===grp && careOn(c.id)).forEach(c=>
+    add(`${c.id}-${prefix}`, c.title, addDays(anchor,c.from), {doneable:true, health:c.health, hint:c.hint, task:c.id, lateAfter:addDays(anchor,c.to), until}));
   let status, cls="good";
   if(!last){
     if(s.source==="bought"){
       const due=addDays(P.startDate, P.firstFarrow*MONTH_DAYS);
       status=`In-pig (bought) · due about ${fmtD(due)}`;
-      T(`pen-init-${s.tag}`,"Move to farrowing pen, deworm", addDays(due,-7), {doneable:true, health:true, hint:"About a week before farrowing"});
-      T(`farrow-init-${s.tag}`,"Due to farrow", due, {log:"litter", hint:"Log the litter when she gives birth"});
+      add(`pen-init-${s.tag}`,"Clean farrowing pen, move her in", addDays(due,-7), {doneable:true, task:"pen", hint:"About a week before farrowing"});
+      add(`farrow-init-${s.tag}`,"Due to farrow", due, {log:"litter", hint:"Log the litter when she gives birth"});
     } else {
       status="Open · watch for heat"; cls="warn";
-      T(`heat-init-${s.tag}`,"Watch for heat, then AI", s.joined||todayISO(), {log:"ai", hint:"Heat comes about every 21 days"});
+      add(`heat-init-${s.tag}`,"Watch for heat, then AI", s.joined||today, {log:"ai", hint:"Heat comes about every 21 days. Check twice a day."});
     }
   } else if(last.type==="ai"){
     const due=addDays(last.date,GESTATION);
     status=`Served ${fmtD(last.date)} · due ${fmtD(due)}`;
-    T(`hc-${last.id}`,"Check for return to heat", addDays(last.date,21), {doneable:true, until:addDays(last.date,35), hint:"If she shows heat, do AI again and log it"});
-    T(`pen-${last.id}`,"Move to farrowing pen, deworm", addDays(last.date,GESTATION-7), {doneable:true, health:true, hint:"One week before farrowing"});
-    T(`farrow-${last.id}`,"Due to farrow", due, {log:"litter", hint:"114 days after AI. Log the litter when she gives birth."});
+    fromCare(last.date, "preg", last.id, addDays(due,14));
+    add(`farrow-${last.id}`,"Due to farrow", addDays(last.date,112), {log:"litter", lateAfter:addDays(last.date,116), hint:"Usually day 114 after AI. Log the litter when she gives birth."});
   } else if(last.type==="litter"){
     const wean=addDays(last.date,weanDays);
     status=`Suckling ${fmtN(+last.born||0)} piglets · wean ${fmtD(wean)}`;
-    T(`iron-${last.id}`,"Iron injection for piglets", addDays(last.date,3), {doneable:true, health:true, until:addDays(last.date,14), hint:"Day 3 after birth"});
-    T(`creep-${last.id}`,"Start creep feed", addDays(last.date,7), {doneable:true, until:addDays(last.date,21), hint:"Day 7"});
-    T(`castrate-${last.id}`,"Castrate male piglets", addDays(last.date,10), {doneable:true, health:true, until:addDays(last.date,28), hint:"Days 7–14"});
-    T(`wean-${last.id}`,"Wean piglets", wean, {log:"weaned", hint:"Log how many were weaned"});
+    fromCare(last.date, "litter", last.id, addDays(wean,7));
+    add(`wean-${last.id}`,"Wean piglets", wean, {log:"weaned", lateAfter:addDays(last.date,56), hint:"At 6–8 weeks. Log how many were weaned."});
   } else {
     status=`Weaned ${fmtD(last.date)} · watch for heat`; cls="warn";
-    T(`heat-${last.id}`,"Watch for heat, then AI", addDays(last.date,5), {log:"ai", hint:"Heat usually comes 3–7 days after weaning"});
+    add(`heat-${last.id}`,"Heat checks twice a day, then AI", addDays(last.date,1), {log:"ai", lateAfter:addDays(last.date,7), hint:"She usually returns on heat 3–5 days after weaning"});
   }
   return {status, tasks, cls, evs};
 }
-function allTasks(){ const d=doneKeys(); return SOWS.flatMap(s=>sowState(s,d).tasks).sort((a,b)=>a.due.localeCompare(b.due)); }
+// Recurring herd jobs: next due = last done + interval (or from the plan start date).
+function herdJobs(done){
+  done = done || doneMap();
+  const lastDone={}; EVENTS.forEach(e=>{ if(e.type==="done" && e.key && e.key.startsWith("herd:")){ const id=e.key.slice(5); if(!lastDone[id] || e.date>lastDone[id].date) lastDone[id]=e; } });
+  return CARE.filter(c=>c.every && careOn(c.id)).map(c=>{
+    const ld=lastDone[c.id], every=careEvery(c), today=todayISO();
+    let due = ld ? addDays(ld.date, every) : addDays(P.startDate, c.first);
+    // Missed several rounds? Show only the latest one, not "91 days late" for a weekly chore.
+    while(addDays(due, every) <= today) due = addDays(due, every);
+    const grace = careEvery(c)<=7 ? 2 : careEvery(c)<=31 ? 5 : 14;
+    return {key:`herd:${c.id}`, title:c.title, due, lateAfter:addDays(due,grace), herd:true, doneable:true, health:c.health, hint:c.hint, task:c.id, grp:c.grp, lastDone:ld};
+  });
+}
+function allTasks(){
+  const d=doneMap();
+  return SOWS.flatMap(s=>sowState(s,d).tasks).concat(herdJobs(d)).sort((a,b)=>a.due.localeCompare(b.due));
+}
+function taskWhen(t){
+  const today=todayISO(), d=daysBetween(today, t.due);
+  if(today>t.lateAfter){ const l=daysBetween(t.lateAfter,today); return {txt:`${l} day${l===1?"":"s"} late`, cls:"warn", st:"late"}; }
+  if(d<=0) return {txt: t.lateAfter>today ? `Due · by ${fmtD(t.lateAfter)}` : "Due today", cls:"good", st:"due"};
+  return {txt: d===1?"Tomorrow":`In ${d} days`, cls:"muted", st:"upcoming"};
+}
+function careCounts(){
+  const tasks=allTasks(), today=todayISO();
+  let late=0, due=0; tasks.forEach(t=>{ const w=taskWhen(t); if(w.st==="late") late++; else if(w.st==="due") due++; });
+  return {late, due, tasks};
+}
 function taskRow(t){
-  const d=daysBetween(todayISO(), t.due);
-  const when = d<0 ? `${-d} day${d===-1?"":"s"} late` : d===0 ? "Today" : d===1 ? "Tomorrow" : `In ${d} days`;
-  const act = !S.canEdit ? "" : t.doneable ? `<button class="btn small" type="button" data-done="${esc(t.key)}">Done</button>`
+  const w=taskWhen(t);
+  const data=`data-done="${esc(t.key)}" data-title="${esc(t.title)}" data-sow="${esc(t.sow||"")}" data-task="${esc(t.task||"")}"`;
+  const act = !S.canEdit ? "" : t.doneable ? `<button class="btn small" type="button" ${data}>Done</button>`
     : t.log ? `<button class="btn small" type="button" data-log="${t.log}" data-sow="${esc(t.sow)}">Log</button>` : "";
-  return `<div class="job"><div class="dt"><b>${fmtD(t.due)}</b><span class="${d<0?"warn":d<=1?"good":"muted"}">${when}</span></div>
-    <div class="what"><b><a href="#sow-${encodeURIComponent(t.sow)}" style="text-decoration:none">${esc(t.sow)}</a> · <span class="${t.health?"health":""}">${esc(t.title)}</span></b><span>${esc(t.hint||"")}</span></div>${act}</div>`;
+  const who = t.sow ? `<a href="#sow-${encodeURIComponent(t.sow)}" style="text-decoration:none">${esc(t.sow)}</a> · ` : `<span class="muted">Herd · </span>`;
+  return `<div class="job"><div class="dt"><b>${fmtD(t.due)}</b><span class="${w.cls}">${w.txt}</span></div>
+    <div class="what"><b>${who}<span class="${t.health?"health":""}">${esc(t.title)}</span></b><span>${esc(t.hint||"")}</span></div>${act}</div>`;
+}
+function updateBadges(){
+  const {late,due}=careCounts(), n=late+due;
+  document.querySelectorAll("[data-badge]").forEach(b=>{ b.textContent=n; b.hidden=!n; b.classList.toggle("late",late>0); });
+  document.title = (n?`(${n}) `:"") + (OFFLINE?"Lenmat Pig Planner":"Pig Profit Planner");
+}
+
+/* ================= CARE TRACKER view ================= */
+let careForm=null; // key of the job whose "done" form is open
+function litterChecklist(lit, done){
+  const items=CARE.filter(c=>c.grp==="litter" && careOn(c.id)).map(c=>{
+    const key=`${c.id}-${lit.id}`, ev=done.get(key), from=addDays(lit.date,c.from), to=addDays(lit.date,c.to);
+    return {c, key, ev, from, to, st:jobStatus(from,to,ev)};
+  });
+  const wn=EVENTS.find(e=>e.type==="weaned" && sowKey(e.sow)===sowKey(lit.sow) && e.date>=lit.date);
+  return {items, weaned:wn};
+}
+function stIcon(st){
+  return {done:`<span class="st st-done" aria-label="Done">✓</span>`, late:`<span class="st st-late" aria-label="Late">!</span>`,
+    due:`<span class="st st-due" aria-label="Due now">•</span>`, upcoming:`<span class="st st-up" aria-label="Coming up"></span>`}[st];
+}
+function doneFormHTML(key, title, sow, task){
+  return `<form class="doneform" data-key="${esc(key)}" data-title="${esc(title)}" data-sow="${esc(sow||"")}" data-task="${esc(task||"")}">
+    <div class="field"><label>Date done</label><div class="inp"><input type="date" name="date" value="${todayISO()}" max="${todayISO()}"></div></div>
+    <div class="field"><label>Product, dose or note (optional)</label><div class="inp"><input name="note" maxlength="120" placeholder="e.g. Ferrodex 1 ml, all 11 piglets"></div></div>
+    <div class="btnrow"><button class="btn primary small" type="submit">Save as done</button><button class="btn small" type="button" data-cancel-done>Cancel</button></div></form>`;
+}
+function viewCare(){
+  const done=doneMap(), {late,due,tasks}=careCounts(), today=todayISO(), soon=addDays(today,14);
+  const monthStart=today.slice(0,8)+"01";
+  const doneMonth=EVENTS.filter(e=>e.type==="done" && e.date>=monthStart).length;
+  const todo=tasks.filter(t=>t.due<=soon || taskWhen(t).st!=="upcoming");
+  const litters=EVENTS.filter(e=>e.type==="litter" && daysBetween(e.date,today)<=75).sort((a,b)=>b.date.localeCompare(a.date));
+  const herd=herdJobs(done);
+  const doneLog=EVENTS.filter(e=>e.type==="done").slice(0,25);
+  const inTodo=new Set(todo.map(t=>t.key)); // a job's "done" form opens in one place only
+  const formHere=key=>careForm===key && !inTodo.has(key);
+  const btn=(key,title,sow,task)=>S.canEdit?`<button class="btn small" type="button" data-open-done="${esc(key)}" data-title="${esc(title)}" data-sow="${esc(sow||"")}" data-task="${esc(task||"")}">Done</button>`:"";
+  $("view").innerHTML = `
+    ${topbar("Care tracker", "Routine piglet, sow and herd jobs from your Piggery Daily Care Manual")}
+    <div class="tiles">
+      <div class="tile"><span class="label">Late</span><span class="v ${late?"warn":""}">${late}</span></div>
+      <div class="tile"><span class="label">Due now</span><span class="v ${due?"good":""}">${due}</span></div>
+      <div class="tile"><span class="label">Next 14 days</span><span class="v">${tasks.filter(t=>t.due>today && t.due<=soon).length}</span></div>
+      <div class="tile"><span class="label">Done this month</span><span class="v">${doneMonth}</span></div>
+    </div>
+    <section class="card"><div class="card-head"><h2>To do</h2><span class="muted" style="font-size:13px">Late, due now and the next 14 days</span></div>
+      ${todo.length?`<div class="list">${todo.map(t=>careForm===t.key?doneFormHTML(t.key,t.title,t.sow,t.task):taskRow(t).replace(/data-done=/,"data-open-done=")).join("")}</div>`:`<p class="muted" style="margin:0">Nothing due in the next 14 days.</p>`}
+    </section>
+    <section class="card"><div class="card-head"><h2>Litters</h2><span class="muted" style="font-size:13px">Piglet jobs for every litter born in the last 10 weeks</span></div>
+      ${litters.length?`<div class="sowgrid">${litters.map(l=>{ const ck=litterChecklist(l,done), n=ck.items.filter(i=>i.st==="done").length, hand=ck.items.filter(i=>i.c.handling && i.st!=="done");
+        return `<div class="littercard"><div class="card-head"><h3>${esc(l.sow||"Litter")} · born ${fmtD(l.date)}</h3><span class="chip ${n===ck.items.length?"forest":"sage"}">${n}/${ck.items.length} done</span></div>
+          <div class="progress"><div style="width:${ck.items.length?n/ck.items.length*100:0}%"></div></div>
+          <span class="muted" style="font-size:13px">${fmtN(+l.born||0)} born alive · day ${daysBetween(l.date,today)}${ck.weaned?` · weaned ${fmtD(ck.weaned.date)}`:""}</span>
+          <ul class="checklist">${ck.items.map(i=>`<li class="${i.st}">${stIcon(i.st)}<span class="ct"><b class="${i.c.health?"health":""}">${esc(i.c.title)}</b><small>${i.st==="done"?`Done ${fmtD(i.ev.date)}${i.ev.note?` · ${esc(i.ev.note)}`:""}`:`Day ${i.c.from}–${i.c.to} · ${fmtD(i.from)}${i.st==="late"?" · late":""}`}</small></span>
+            ${i.st==="done"?(S.canEdit?`<button class="linkbtn" type="button" data-undo="${esc(i.ev.id)}">Undo</button>`:""):btn(i.key,i.c.title,l.sow,i.c.id)}</li>${formHere(i.key)?`<li class="formrow">${doneFormHTML(i.key,i.c.title,l.sow,i.c.id)}</li>`:""}`).join("")}</ul>
+          ${S.canEdit && hand.length>1?`<button class="btn small" type="button" data-handling="${esc(l.id)}" data-sow="${esc(l.sow||"")}">Mark all ${hand.length} handling-day jobs done today</button>`:""}</div>`; }).join("")}</div>`
+        :`<p class="muted" style="margin:0">No litters in the last 10 weeks. When you log a litter, its iron, teeth, tail, vitamin and ear-notch jobs appear here.</p>`}
+    </section>
+    <section class="card"><div class="card-head"><h2>Herd and pen jobs</h2><span class="muted" style="font-size:13px">Repeat on a schedule from the last time they were done</span></div>
+      ${herd.length?`<div class="list">${herd.map(h=>{ const w=taskWhen(h);
+        return formHere(h.key)?doneFormHTML(h.key,h.title,"",h.task):`<div class="job"><div class="dt">${stIcon(w.st)}</div>
+          <div class="what"><b class="${h.health?"health":""}">${esc(h.title)}</b><span>Every ${careEvery(CARE_BY[h.task])} days · ${h.lastDone?`last done ${fmtD(h.lastDone.date)}${h.lastDone.note?` (${esc(h.lastDone.note)})`:""}`:"not done yet"} · next ${fmtD(h.due)} <span class="${w.cls}">(${w.txt})</span></span></div>${btn(h.key,h.title,"",h.task)}</div>`; }).join("")}</div>`
+        :`<p class="muted" style="margin:0">All herd jobs are switched off in the schedule below.</p>`}
+    </section>
+    <section class="card"><h2>Done log</h2>
+      ${doneLog.length?`<div class="list">${doneLog.map(e=>`<div class="list-row"><div class="t"><b>${stIcon("done")} ${esc(e.title||((CARE_BY[e.task]||{}).title)||"Job")}${e.sow?` · ${esc(e.sow)}`:""}</b><span class="muted" style="font-size:13px">${fmtDY(e.date)}${e.note?` · ${esc(e.note)}`:""}</span></div>${S.canEdit?`<button class="linkbtn" type="button" data-undo="${esc(e.id)}">Undo</button>`:""}</div>`).join("")}</div>`:`<p class="muted" style="margin:0">Jobs you mark as done are listed here, with the product and dose you note.</p>`}
+    </section>
+    <details class="grp" id="careSched"><summary>Care schedule: switch jobs on or off</summary>
+      <p class="muted" style="font-size:13px;margin:8px 0">From your Piggery Daily Care Manual. Tail docking and vitamin jabs aren't in the manual: they were added at your request. Vaccine intervals are placeholders until your vet confirms them.</p>
+      ${Object.entries(CARE_GROUPS).map(([g,label])=>`<h3 style="margin:14px 0 4px">${label}</h3>${CARE.filter(c=>c.grp===g).map(c=>`<div class="pfield"><label class="check" style="min-height:40px"><input type="checkbox" data-careon="${c.id}" ${careOn(c.id)?"checked":""} ${S.canEdit?"":"disabled"}> ${esc(c.title)}<small style="margin-left:4px">${c.every?"":`day ${c.from}–${c.to}`}</small></label>
+        ${c.every?`<div class="inp"><span>every</span><input type="number" min="1" step="1" data-careevery="${c.id}" value="${careEvery(c)}" ${S.canEdit?"":"disabled"} aria-label="Days between: ${esc(c.title)}"><span>days</span></div>`:"<span></span>"}</div>`).join("")}`).join("")}
+    </details>`;
+  const v=$("view");
+  v.querySelectorAll("[data-open-done]").forEach(b=>b.addEventListener("click",()=>{ careForm=b.dataset.openDone; viewCare(); const f=v.querySelector(".doneform"); if(f) f.querySelector("input[name=note]").focus(); }));
+  v.querySelectorAll("[data-cancel-done]").forEach(b=>b.addEventListener("click",()=>{ careForm=null; viewCare(); }));
+  v.querySelectorAll(".doneform").forEach(f=>f.addEventListener("submit", async ev=>{ ev.preventDefault();
+    const d=f.elements.date.value||todayISO(); const sb=f.querySelector("[type=submit]"); sb.disabled=true;
+    const prev=careForm; careForm=null;
+    const ok=await addEvent({type:"done", key:f.dataset.key, title:f.dataset.title, sow:f.dataset.sow||"", task:f.dataset.task||"", date:d>todayISO()?todayISO():d, note:f.elements.note.value.trim()});
+    if(ok){ toast("Marked as done"); if(S.mode==="db") viewCare(); } else { careForm=prev; sb.disabled=false; } }));
+  v.querySelectorAll("[data-undo]").forEach(b=>b.addEventListener("click",async()=>{ await deleteEvent(b.dataset.undo); toast("Marked as not done"); }));
+  v.querySelectorAll("[data-handling]").forEach(b=>b.addEventListener("click",async()=>{ b.disabled=true;
+    const lit=EVENTS.find(e=>e.id===b.dataset.handling); if(!lit) return;
+    const d=doneMap(); let n=0;
+    for(const c of CARE.filter(c=>c.handling && careOn(c.id))){ const key=`${c.id}-${lit.id}`; if(d.has(key)) continue;
+      if(await addEvent({type:"done", key, title:c.title, sow:lit.sow||"", task:c.id, date:todayISO(), note:""}, true)) n++; }
+    onData(); toast(`${n} job${n===1?"":"s"} marked as done`); }));
+  v.querySelectorAll("[data-careon]").forEach(cb=>cb.addEventListener("change",()=>{
+    const care={off:{...((P.care||{}).off||{})}, every:{...((P.care||{}).every||{})}};
+    if(cb.checked) delete care.off[cb.dataset.careon]; else care.off[cb.dataset.careon]=true;
+    P.care=care; savePlan(); const open=$("careSched").open; viewCare(); $("careSched").open=open; updateBadges(); }));
+  v.querySelectorAll("[data-careevery]").forEach(inp=>inp.addEventListener("change",()=>{
+    const n=Math.max(1,Math.round(+inp.value||0)); const care={off:{...((P.care||{}).off||{})}, every:{...((P.care||{}).every||{})}};
+    care.every[inp.dataset.careevery]=n; P.care=care; savePlan(); viewCare(); $("careSched").open=true; updateBadges(); }));
 }
 
 /* ================= Feed stock ================= */
@@ -617,7 +799,7 @@ async function initStore(){
 }
 
 /* ================= Router ================= */
-const VIEWS = ["home","sows","timeline","log","feed","money","plan","report","more","setup"];
+const VIEWS = ["home","care","sows","timeline","log","feed","money","plan","report","more","setup"];
 let current = null, curSow = null;
 function route(){
   let v=decodeURIComponent((location.hash||"").slice(1));
@@ -631,14 +813,17 @@ function route(){
   const navName = v==="sow" ? "sows" : v;
   document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===navName) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   destroyCharts();
-  ({home:viewHome, sows:viewSows, sow:viewSow, timeline:viewTimeline, log:viewLog, feed:viewFeed, money:viewMoney, plan:viewPlan, report:viewReport, more:viewMore, setup:viewSetup})[v]();
+  ({home:viewHome, care:viewCare, sows:viewSows, sow:viewSow, timeline:viewTimeline, log:viewLog, feed:viewFeed, money:viewMoney, plan:viewPlan, report:viewReport, more:viewMore, setup:viewSetup})[v]();
+  updateBadges();
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);
 function onData(planChanged){
   syncText();
   const keep = window.scrollY;
+  updateBadges();
   if(current==="home") viewHome();
+  else if(current==="care") viewCare();
   else if(current==="sows") viewSows();
   else if(current==="sow") viewSow();
   else if(current==="timeline") viewTimeline();
@@ -653,7 +838,7 @@ function onData(planChanged){
 /* Shared click actions: mark a job done, jump to the log pre-filled */
 document.addEventListener("click", async ev=>{
   const done=ev.target.closest("[data-done]");
-  if(done){ done.disabled=true; if(await addEvent({type:"done", key:done.dataset.done, date:todayISO()})) toast("Marked as done"); else done.disabled=false; return; }
+  if(done){ done.disabled=true; if(await addEvent({type:"done", key:done.dataset.done, title:done.dataset.title||"", sow:done.dataset.sow||"", task:done.dataset.task||"", date:todayISO(), note:""})) toast("Marked as done"); else done.disabled=false; return; }
   const lg=ev.target.closest("[data-log]");
   if(lg){ logType=lg.dataset.log; logSow=lg.dataset.sow||null; logFeedDir=lg.dataset.dir||logFeedDir; location.hash="log"; if(current==="log") route(); }
 });
@@ -721,8 +906,8 @@ function viewHome(){
     ${feedWarn?`<div class="note-box"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--maize);flex-shrink:0"><path d="M6 3h12l-1 4H7zM7 7l1 14h8l1-14"/></svg><div><b class="warn">Feed running low</b><div style="font-size:14px">${feedWarn}. <a href="#feed">Feed stock</a></div></div></div>`:""}
     <div class="grid2">
       <section class="card">
-        <div class="card-head"><h2>Farm jobs</h2><span class="${late?"warn":"muted"}" style="font-size:13px;font-weight:600">${late?`${late} late · `:""}next 14 days</span></div>
-        ${jobs.length?`<div class="list">${jobs.slice(0,6).map(taskRow).join("")}</div>${jobs.length>6?`<a class="linkbtn" href="#sows" style="align-self:flex-start">${jobs.length-6} more on the sow cards</a>`:""}`
+        <div class="card-head"><h2><a href="#care" style="color:inherit;text-decoration:none">Farm jobs</a></h2><span class="${late?"warn":"muted"}" style="font-size:13px;font-weight:600">${late?`${late} late · `:""}next 14 days</span></div>
+        ${jobs.length?`<div class="list">${jobs.slice(0,6).map(taskRow).join("")}</div>${jobs.length>6?`<a class="linkbtn" href="#care" style="align-self:flex-start">${jobs.length-6} more in the Care tracker</a>`:""}`
           :`<p class="muted" style="margin:0">No sow jobs in the next 14 days. ${SOWS.length?"":"Your sow cards appear once set-up is finished."}</p>`}
       </section>
       <section class="card">
@@ -1297,6 +1482,7 @@ function viewMore(){
   $("view").innerHTML = `
     ${topbar("More", esc(syncText()))}
     <section class="card"><nav class="menu-list" aria-label="More pages">
+      <a href="#money">Money<small>Sales, spending, prices you got and every entry</small></a>
       <a href="#timeline">Timeline<small>Month by month, plan against what happened</small></a>
       <a href="#feed">Feed stock<small>Bags in store and days left</small></a>
       <a href="#plan">Plan, loan & what-ifs<small>Sliders, bank loan and break-even prices</small></a>
