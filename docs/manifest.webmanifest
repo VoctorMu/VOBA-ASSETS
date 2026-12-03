@@ -1,0 +1,23 @@
+{
+ "name": "Lenmat Pig Planner",
+ "short_name": "Lenmat",
+ "description": "Sow cards, feed stock, money and profit projections for Lenmat Farms.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F6F7F3",
+ "theme_color": "#1f4d3a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
