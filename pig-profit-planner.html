@@ -2,217 +2,241 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-/* Layout: control strip of big levers on top, results (numbers → charts → tables) in the main column, detailed inputs in a side column that drops below on phones. */
+/* Layout: phone = one column + bottom tab bar; tablet/desktop (≥900px) = left sidebar with logo + wide content grid. Lenmat Farms brand: forest + maize, chili only for pigs for sale. */
 :root{
-  --bg:#F3F6F2; --surface:#FFFFFF; --ink:#1B2A20; --muted:#5D6D62; --line:#DAE2DA;
-  --accent:#B8336A; --accent-soft:#F7DCE7; --plan:#1F6E4A; --plan-soft:#D6EBDF;
-  --alt:#8A6A1F; --cost:#7A8794; --good:#1F7A46; --warn:#A45A00; --bad:#B42318;
-  --herd1:#C2417A; --herd2:#E9A3BF; --herd3:#D9A441; --herd4:#3E8E63;
-  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --forest:#1f4d3a; --on-forest:#ffffff; --maize:#8a5a12; --sage:#dce8df; --line:#d9dcd6;
+  --chili:#9e2b25; --soil:#8a4b2c; --bg:#F6F7F3; --raised:#FFFFFF; --ink:#16201B; --muted:#56625c;
+  --plan:#8F9A94; --hover:#EEF2EE;
+  --f-display:"Manrope","Segoe UI",system-ui,sans-serif; --f-body:"Inter","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0F1612; --surface:#17211B; --ink:#E5EDE7; --muted:#9AAA9F; --line:#2A3830;
-  --accent:#F07AA6; --accent-soft:#3A1F2B; --plan:#5CC08A; --plan-soft:#1D3527;
-  --alt:#E0B85A; --cost:#8C99A6; --good:#5CC08A; --warn:#F0A54A; --bad:#F2766B;
-  --herd1:#F07AA6; --herd2:#9C5574; --herd3:#E0B85A; --herd4:#5CC08A; color-scheme:dark }}
+  --forest:#6fb08e; --on-forest:#0e1612; --maize:#e0a54a; --sage:#24382d; --line:#2c3832;
+  --chili:#e8776e; --soil:#cf946c; --bg:#0F1713; --raised:#17221C; --ink:#E6EEE9; --muted:#a3ada7;
+  --plan:#6E7B74; --hover:#1E2C24; color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#0F1612; --surface:#17211B; --ink:#E5EDE7; --muted:#9AAA9F; --line:#2A3830;
-  --accent:#F07AA6; --accent-soft:#3A1F2B; --plan:#5CC08A; --plan-soft:#1D3527;
-  --alt:#E0B85A; --cost:#8C99A6; --good:#5CC08A; --warn:#F0A54A; --bad:#F2766B;
-  --herd1:#F07AA6; --herd2:#9C5574; --herd3:#E0B85A; --herd4:#5CC08A; color-scheme:dark }
+  --forest:#6fb08e; --on-forest:#0e1612; --maize:#e0a54a; --sage:#24382d; --line:#2c3832;
+  --chili:#e8776e; --soil:#cf946c; --bg:#0F1713; --raised:#17221C; --ink:#E6EEE9; --muted:#a3ada7;
+  --plan:#6E7B74; --hover:#1E2C24; color-scheme:dark }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 48px}
-.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
-h2{font-size:1.15rem;font-weight:600}
-h3{font-size:.95rem;font-weight:600}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.5rem,3vw,2rem);font-weight:800}
+h2{font-size:1.15rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
 .num{font-variant-numeric:tabular-nums}
-header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
-header p{margin:4px 0 0;color:var(--muted);max-width:62ch}
-.btn{font:inherit;font-weight:600;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
-.btn:hover{border-color:var(--accent)}
-.btn:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.saved{font-size:.8rem;color:var(--muted)}
+a{color:var(--forest)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.muted{color:var(--muted)}
+.label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
-/* Levers */
-.levers{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 24px}
-.lever{display:flex;flex-direction:column;gap:6px;min-width:0}
-.lever-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.lever label{font-weight:600;font-size:.9rem}
-.lever output{font-family:var(--f-display);font-weight:800;font-size:1.25rem;color:var(--accent)}
-.lever small{color:var(--muted);font-size:.78rem;line-height:1.35}
-input[type=range]{width:100%;accent-color:var(--accent);height:28px}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;font:inherit;font-weight:600;font-size:.85rem;background:transparent;color:var(--ink);border:0;padding:8px 0;cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+/* Shell */
+.app{display:block;min-height:100%}
+.side{display:none}
+.main{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:12px calc(96px + env(safe-area-inset-bottom, 0px))}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.topbar{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.topbar .brand{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar img{width:48px;height:48px;flex-shrink:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:4px;padding:3px 8px;white-space:nowrap}
+.chip.forest{background:var(--forest);color:var(--on-forest)}
+.chip.sage{background:var(--sage);color:var(--ink)}
+.chip.maize{border:1px solid var(--maize);color:var(--maize)}
+.chip.ok{color:var(--forest);border:1px solid var(--forest)}
 
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
-main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--raised);border-top:1px solid var(--line);
+  padding:6px max(4px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px))}
+.tabbar a{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600}
+.tabbar a[aria-current="page"]{color:var(--forest);font-weight:700}
+.tabbar .plus span{width:52px;height:52px;border-radius:26px;background:var(--forest);color:var(--on-forest);display:flex;align-items:center;justify-content:center}
+.tabbar .plus{gap:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* KPIs */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.kpi .k-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-.kpi .k-val{font-family:var(--f-display);font-weight:800;font-size:clamp(1.15rem,2.4vw,1.6rem);overflow-wrap:anywhere}
-.kpi .k-sub{font-size:.8rem;color:var(--muted)}
-.pos{color:var(--good)} .neg{color:var(--bad)}
+@media (min-width:900px){
+  .app{display:grid;grid-template-columns:232px minmax(0,1fr)}
+  .side{display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;padding:24px 16px;padding-left:max(16px, env(safe-area-inset-left, 0px));background:var(--raised);border-right:1px solid var(--line)}
+  .side img{width:120px;height:120px;align-self:center}
+  .side nav{display:flex;flex-direction:column;gap:4px}
+  .side nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px}
+  .side nav a:hover{background:var(--hover)}
+  .side nav a[aria-current="page"]{background:var(--sage);color:var(--forest)}
+  .side .logbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:8px;background:var(--forest);color:var(--on-forest);text-decoration:none;font-weight:700}
+  .side .sync{margin-top:auto;font-size:12px;color:var(--muted)}
+  .tabbar{display:none}
+  .main{padding-block:28px 48px;padding-left:32px;padding-right:max(32px, env(safe-area-inset-right, 0px))}
+  .topbar img{display:none}
+}
 
-.alerts{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid currentColor}
-.chip.ok{color:var(--good)} .chip.warn{color:var(--warn)} .chip.bad{color:var(--bad)}
-
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
-.panel-head p{margin:0;color:var(--muted);font-size:.85rem}
-.chart-box{position:relative;height:280px;width:100%}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted)}
+/* Cards */
+.card{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile .v{font-family:var(--f-display);font-weight:800;font-size:clamp(1.2rem,2.6vw,1.6rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .d{font-size:12px;font-weight:600}
+.good{color:var(--forest)} .warn{color:var(--maize)} .bad{color:var(--chili)}
+.big{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,2.8rem);line-height:1.05;font-variant-numeric:tabular-nums;color:var(--forest)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1000px){.grid2{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.callout{background:var(--sage);border-radius:8px;padding:12px 14px;font-size:15px}
+.note-box{border:1px solid var(--line);background:var(--raised);border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.chart-box{position:relative;height:220px;width:100%}
+@media (min-width:900px){.chart-box{height:280px}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.list{display:flex;flex-direction:column}
+.list-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.list-row:first-child{border-top:0}
+.list-row .t{min-width:0}
+.list-row .t b{display:block}
+.when{width:56px;flex-shrink:0;font-weight:700;color:var(--forest)}
 
-/* Compare */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:560px){.compare{grid-template-columns:1fr}}
-.scen{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.scen.mine{border-color:var(--plan);background:var(--plan-soft)}
-.scen h3{display:flex;align-items:center;gap:8px}
-.scen h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.row{display:flex;justify-content:space-between;gap:10px;font-size:.88rem}
-.row b{font-variant-numeric:tabular-nums}
-.verdict{font-size:.9rem;margin:0;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
-.analogy{font-size:.88rem;color:var(--muted);margin:0;max-width:75ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--raised);font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--forest)}
+.btn.primary{background:var(--forest);border-color:var(--forest);color:var(--on-forest)}
+.btn.block{width:100%;min-height:56px;font-size:17px}
+.btn.small{min-height:40px;padding:0 12px;font-size:14px}
+.btn.danger{color:var(--chili);border-color:var(--chili)}
+.linkbtn{background:none;border:0;color:var(--forest);font-weight:600;cursor:pointer;padding:8px 0;min-height:44px}
+
+/* Forms */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:4px}
+.seg button{min-height:44px;border-radius:6px;border:0;background:transparent;font-weight:600;cursor:pointer;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--forest);color:var(--on-forest);font-weight:700}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field .lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--raised);overflow:hidden;min-height:48px}
+.inp span{padding:0 10px;color:var(--muted);font-size:14px;white-space:nowrap}
+.inp input,.inp select{flex:1;min-width:0;border:0;background:transparent;padding:10px 12px;font-size:16px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:60px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--raised);font-weight:600;cursor:pointer;padding:0 14px}
+.chips button[aria-pressed="true"]{border:2px solid var(--forest);background:var(--sage);font-weight:700}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.stepper:first-child{border-top:0}
+.stepper .ctl{display:flex;align-items:center;gap:10px}
+.stepper .ctl button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--raised);font-size:22px;cursor:pointer}
+.stepper .ctl output{width:40px;text-align:center;font-family:var(--f-display);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:600px){.form-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Wizard */
+.wiz{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.progress{height:6px;border-radius:3px;background:var(--line);display:flex}
+.progress div{border-radius:3px;background:var(--forest)}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{text-align:left;border:1px solid var(--line);background:var(--raised);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-height:64px}
+.choice[aria-pressed="true"]{border:2px solid var(--forest);background:var(--sage)}
+.choice b{font-size:16px}
+.choice small{font-size:13px;color:var(--muted)}
+.wiz-nav{display:flex;gap:10px}
+.wiz-nav .btn{flex:1}
+.hero-logo{width:min(220px,60%);align-self:center}
+.ready-head{background:var(--forest);color:var(--on-forest);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px}
+.ready-head .big{color:var(--on-forest)}
+
+/* Timeline */
+.tl{position:relative;padding-left:28px;display:flex;flex-direction:column}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;display:flex;flex-direction:column;gap:2px;padding-bottom:16px}
+.tl-dot{position:absolute;left:-28px;top:3px;width:16px;height:16px;border-radius:8px}
+.dot-ok{background:var(--forest)} .dot-off{background:var(--maize)} .dot-none{background:var(--raised);border:2px dashed var(--maize)} .dot-future{background:var(--bg);border:2px solid var(--plan)}
+.tl-item.now{background:var(--sage);border:1.5px solid var(--forest);border-radius:8px;padding:12px 14px;margin:0 0 16px -8px}
+.tl-item.now .tl-dot{left:-22px;top:14px;width:20px;height:20px;border-radius:10px;background:var(--raised);border:4px solid var(--forest)}
+.tl-item.future{color:var(--muted)}
+.tl-plan,.tl-act{font-size:14px}
+.tl-act{font-weight:600}
 
 /* Tables */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--muted);background:var(--bg);position:sticky;top:0}
 th:first-child,td:first-child{text-align:left}
 tr:last-child td{border-bottom:0}
-details>summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-details>summary::-webkit-details-marker{display:none}
-details>summary::after{content:"+";font-family:var(--f-display);font-size:1.2rem;color:var(--muted)}
-details[open]>summary::after{content:"–"}
+tr.cur td{background:var(--sage)}
 
-/* Inputs side */
-aside{display:flex;flex-direction:column;gap:12px;min-width:0}
-.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
-.grp[open] summary{margin-bottom:10px}
-.field{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.field:first-of-type{border-top:0}
-.field label{font-size:.85rem;min-width:0}
-.field label small{display:block;color:var(--muted);font-size:.74rem;line-height:1.3}
-.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
-.inp span{font-size:.75rem;color:var(--muted);padding:0 6px;white-space:nowrap}
-.inp input{width:100%;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;padding:7px 8px;text-align:right}
-.note{font-size:.78rem;color:var(--muted);margin:0}
+/* Plan view */
+.levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px}
+.lever{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lever-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lever label{font-weight:600;font-size:14px}
+.lever output{font-family:var(--f-display);font-weight:800;font-size:1.2rem;color:var(--forest)}
+.lever small{color:var(--muted);font-size:12px;line-height:1.35}
+input[type=range]{width:100%;accent-color:var(--forest);height:28px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:800px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.alerts{display:flex;flex-wrap:wrap;gap:8px}
+.alert{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid currentColor}
+.compare{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:600px){.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scen{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.scen.mine{border:2px solid var(--forest);background:var(--sage)}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.row b{font-variant-numeric:tabular-nums}
+details.grp{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+details.grp summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;min-height:32px;align-items:center}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::after{content:"+";color:var(--muted);font-size:1.2rem}
+details.grp[open] summary::after{content:"–"}
+.pfield{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.pfield label{font-size:14px}
+.pfield small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.pfield .inp{min-height:40px}
+.pfield .inp input{padding:6px 8px;text-align:right;font-size:15px}
+.inputs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:900px){.inputs-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom, 0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:600;z-index:30}
+@media (min-width:900px){.toast{bottom:32px}}
+.readonly .edit-only{display:none!important}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Pig Profit Planner</h1>
-      <p>Project profit, cash and herd growth month by month. Every number below is an editable estimate; change it to match your farm.</p>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <span class="saved" id="savedNote">Changes save on this device</span>
-      <button class="btn" id="resetBtn" type="button">Reset to defaults</button>
-    </div>
-  </header>
+<div class="app" id="app">
+  <aside class="side" aria-label="Lenmat Farms">
+    <img src="lenmat-logo.png" alt="Lenmat Farms, Raised with care">
+    <a class="logbtn edit-only" href="#log"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log what happened</a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a>
+      <a href="#timeline" data-nav="timeline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 18h9"/></svg>Timeline</a>
+      <a href="#money" data-nav="money"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/></svg>Money</a>
+      <a href="#plan" data-nav="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>Plan & what-ifs</a>
+    </nav>
+    <div class="sync" id="syncSide"></div>
+  </aside>
 
-  <section class="levers" aria-label="Main levers">
-    <div class="lever">
-      <div class="lever-top"><label for="keep">Gilts kept for breeding</label><output id="keepOut" class="num"></output></div>
-      <input type="range" id="keep" min="0" max="100" step="5">
-      <small>Share of young females you keep as future sows instead of selling. This is your reinvestment rate.</small>
-    </div>
-    <div class="lever">
-      <div class="lever-top"><label for="finish">Raised to finish</label><output id="finishOut" class="num"></output></div>
-      <input type="range" id="finish" min="0" max="100" step="5">
-      <small>Of the pigs you sell, how many you grow to slaughter weight. The rest are sold as weaners.</small>
-    </div>
-    <div class="lever">
-      <div class="lever-top"><label for="feedChange">Feed price change</label><output id="feedChangeOut" class="num"></output></div>
-      <input type="range" id="feedChange" min="-30" max="60" step="5">
-      <small>Test what happens if maize and soya prices rise or fall.</small>
-    </div>
-    <div class="lever">
-      <div class="lever-top"><label>Projection length</label><output id="horizonOut" class="num"></output></div>
-      <div class="seg" id="horizonSeg" role="group" aria-label="Projection length">
-        <button type="button" data-h="12">12 mo</button><button type="button" data-h="18">18 mo</button><button type="button" data-h="24">24 mo</button><button type="button" data-h="36">36 mo</button>
-      </div>
-      <small>You chose 1 to 2 years. Try 36 months to see compounding pick up speed.</small>
-    </div>
-  </section>
+  <div class="main"><div class="wrap" id="view" aria-live="polite"></div></div>
 
-  <div class="layout">
-    <main>
-      <div class="kpis" id="kpis"></div>
-      <div class="alerts" id="alerts"></div>
-
-      <section class="panel">
-        <div class="panel-head"><h2>Compare: reinvest or sell everything</h2><p id="compareSub"></p></div>
-        <div class="compare" id="compare"></div>
-        <p class="verdict" id="verdict"></p>
-        <p class="analogy">Think of your sows as money in a savings account. Each litter is the interest. Selling every gilt spends all the interest. Keeping some reinvests it, so next year you have more sows earning for you. It starts slowly because a kept gilt takes about 10 months to give her first litter.</p>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head"><h2>Cash in the bank</h2><p>Starts after paying for the house, equipment and sows</p></div>
-        <div class="legend"><span><i style="background:var(--plan)"></i>Your plan</span><span><i style="background:var(--alt)"></i>Sell everything</span></div>
-        <div class="chart-box"><canvas id="cashChart" aria-label="Cash balance by month"></canvas></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head"><h2>Money in and out each month</h2><p>Your plan, excluding setup costs</p></div>
-        <div class="legend"><span><i style="background:var(--plan)"></i>Sales</span><span><i style="background:var(--cost)"></i>Running costs</span><span><i style="background:var(--accent)"></i>Profit</span></div>
-        <div class="chart-box"><canvas id="flowChart" aria-label="Monthly sales, costs and profit"></canvas></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head"><h2>Herd on the farm</h2><p id="spaceSub"></p></div>
-        <div class="legend"><span><i style="background:var(--herd1)"></i>Breeding sows</span><span><i style="background:var(--herd2)"></i>Gilts growing up</span><span><i style="background:var(--herd3)"></i>Piglets with sows</span><span><i style="background:var(--herd4)"></i>Growers being finished</span></div>
-        <div class="chart-box"><canvas id="herdChart" aria-label="Herd numbers by month"></canvas></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head"><h2>Year by year</h2><p>Your plan</p></div>
-        <div class="tbl-wrap"><table id="yearTbl"></table></div>
-      </section>
-
-      <details class="panel">
-        <summary><h2>Month by month detail</h2></summary>
-        <div class="tbl-wrap" style="max-height:480px;overflow:auto"><table id="monthTbl"></table></div>
-      </details>
-    </main>
-
-    <aside id="inputs" aria-label="Your numbers"></aside>
-  </div>
+  <nav class="tabbar" aria-label="Main">
+    <a href="#home" data-nav="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a>
+    <a href="#timeline" data-nav="timeline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 18h9"/></svg>Timeline</a>
+    <a href="#log" data-nav="log" class="plus edit-only" aria-label="Log what happened"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.5"><path d="M12 5v14M5 12h14"/></svg></span></a>
+    <a href="#money" data-nav="money"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/></svg>Money</a>
+    <a href="#plan" data-nav="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>Plan</a>
+  </nav>
+  <div class="toast" id="toast" hidden></div>
 </div>
 
 <script>
+/* ================= Inputs & defaults ================= */
+const todayISO = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const FIELDS = [
-  {g:"Prices", open:true, items:[
+  {g:"Prices", items:[
     ["weanerPrice","Weaner price","per piglet at ~8 weeks","K",1100,50],
-    ["finisherPrice","Finished pig price","live, per pig (~90–100 kg)","K",5200,100],
-  ]},
-  {g:"Starting out", open:true, items:[
+    ["finisherPrice","Finished pig price","live, per pig (~90–100 kg)","K",5200,100]]},
+  {g:"Starting out", items:[
     ["capital","Starting money","all cash you will put in","K",150000,1000],
     ["building","Pig house build","20 m × 10 m house","K",90000,1000],
     ["equipment","Equipment & first supplies","feeders, drinkers, heat lamps","K",10000,500],
     ["startSows","In-pig sows bought","already pregnant","sows",5,1],
     ["sowCost","Price per in-pig sow","improved breed","K",7500,100],
-    ["firstFarrow","Months until first litter","for the bought sows","mo",2,1],
-  ]},
+    ["firstFarrow","Months until first litter","for the bought sows","mo",2,1]]},
   {g:"Breeding (AI)", items:[
     ["littersYear","Litters per sow per year","2.0 to 2.3 is typical","",2.2,0.1],
     ["bornAlive","Piglets born alive per litter","","",10,0.5],
@@ -221,73 +245,62 @@ const FIELDS = [
     ["weanAge","Age piglets are weaned/sold","","mo",2,1],
     ["finishMonths","Extra months to finish","weaning to slaughter","mo",4,1],
     ["giltMonths","Kept gilt: weaning to first litter","bred at ~8 months old","mo",10,1],
-    ["aiCost","AI cost per litter","semen doses, catheters, repeats","K",900,50],
-  ]},
-  {g:"Feed (mix of bought & home-mixed)", items:[
+    ["aiCost","AI cost per litter","semen doses, catheters, repeats","K",900,50]]},
+  {g:"Feed (bought & home-mixed)", items:[
     ["feedSow","Per sow per month","~2.5 kg/day","K",650,10],
     ["feedCreep","Creep feed per litter per month","while piglets nurse","K",250,10],
     ["feedGilt","Per growing gilt per month","~2 kg/day","K",450,10],
-    ["feedFinisher","Per grower per month","weaning to slaughter","K",500,10],
-  ]},
+    ["feedFinisher","Per grower per month","weaning to slaughter","K",500,10]]},
   {g:"Other costs", items:[
     ["wage","Worker wage per month","","K",2000,100],
-    ["sowsPerWorker","Sows one worker can manage","adds a worker as herd grows","sows",25,1],
-    ["vetSow","Vet & medicine per sow per month","vaccines, dewormers","K",120,10],
-    ["vetPiglet","Vet per piglet born","iron injection, castration","K",50,5],
+    ["sowsPerWorker","Sows one worker can manage","","sows",25,1],
+    ["vetSow","Vet & medicine per sow per month","","K",120,10],
+    ["vetPiglet","Vet per piglet born","iron, castration","K",50,5],
     ["transWeaner","Transport per weaner sold","","K",30,5],
-    ["transFinisher","Transport per finished pig","to buyer or abattoir","K",150,10],
-    ["other","Other monthly costs","water, electricity, phone","K",0,50],
-  ]},
+    ["transFinisher","Transport per finished pig","","K",150,10],
+    ["other","Other monthly costs","water, electricity, phone","K",0,50]]},
   {g:"Herd value & space", items:[
-    ["sowValue","Value of a breeding sow","for 'cash + pigs' total","K",7000,100],
+    ["sowValue","Value of a breeding sow","","K",7000,100],
     ["giltValue","Value of a growing gilt","","K",4000,100],
-    ["houseArea","Pig house floor area","20 × 10 m","m²",200,10],
-  ]},
+    ["houseArea","Pig house floor area","","m²",200,10]]},
 ];
-const LEVERS = {keep:10, finish:60, feedChange:0, horizon:24};
-const DEFAULTS = {...LEVERS};
+const DEFAULTS = {keep:10, finish:60, feedChange:0, horizon:24, startDate:todayISO()};
 FIELDS.forEach(g=>g.items.forEach(f=>DEFAULTS[f[0]]=f[4]));
-const KEY="pig-profit-planner-v1";
-let P = {...DEFAULTS};
-try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) P={...DEFAULTS,...s}; }catch(e){}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+const LABEL = {}; FIELDS.forEach(g=>g.items.forEach(f=>LABEL[f[0]]=f));
 
+let P = {...DEFAULTS}, SETUP_DONE = false, EVENTS = [];
+const LKEY = "lenmat-planner-v2";
+
+/* ================= Helpers ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtK = v => (v<0?"−":"")+"K"+Math.round(Math.abs(v)).toLocaleString("en-US");
 const fmtN = v => Math.round(v).toLocaleString("en-US");
-const $ = id => document.getElementById(id);
-
-/* ---------- Build inputs ---------- */
-const aside=$("inputs");
-aside.innerHTML = '<h2 style="padding:0 2px">Your numbers</h2>' + FIELDS.map(g=>`
-  <details class="grp"${g.open?" open":""}><summary><h3>${g.g}</h3></summary>
-  ${g.items.map(([id,l,hint,unit,_,step])=>`
-    <div class="field"><label for="${id}">${l}${hint?`<small>${hint}</small>`:""}</label>
-    <div class="inp">${unit==="K"?"<span>K</span>":""}<input id="${id}" type="number" inputmode="decimal" step="${step}" min="0">${unit&&unit!=="K"?`<span>${unit}</span>`:""}</div></div>`).join("")}
-  </details>`).join("") + '<p class="note">Defaults are rough Zambian estimates for late 2026. Replace them with real quotes from your feed supplier, AI provider and buyers.</p>';
-
-function syncInputs(){
-  FIELDS.forEach(g=>g.items.forEach(([id])=>{ $(id).value=P[id]; }));
-  ["keep","finish","feedChange"].forEach(id=>$(id).value=P[id]);
-  document.querySelectorAll("#horizonSeg button").forEach(b=>b.setAttribute("aria-pressed", String(+b.dataset.h===P.horizon)));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2200); }
+const MONTH_DAYS = 30.4375;
+function monthOf(dateStr){
+  if(!P.startDate || !dateStr) return 0;
+  const d0=new Date(P.startDate+"T00:00:00"), d=new Date(dateStr+"T00:00:00");
+  const days=(d-d0)/86400000; return days<=0?0:Math.ceil(days/MONTH_DAYS);
 }
-FIELDS.forEach(g=>g.items.forEach(([id])=>{
-  $(id).addEventListener("input",e=>{ const v=parseFloat(e.target.value); if(!isNaN(v)){P[id]=v; save(); run();} });
-}));
-["keep","finish","feedChange"].forEach(id=>$(id).addEventListener("input",e=>{P[id]=+e.target.value; save(); run();}));
-document.querySelectorAll("#horizonSeg button").forEach(b=>b.addEventListener("click",()=>{P.horizon=+b.dataset.h; save(); syncInputs(); run();}));
-$("resetBtn").addEventListener("click",()=>{ P={...DEFAULTS}; save(); syncInputs(); run(); $("savedNote").textContent="Defaults restored"; setTimeout(()=>$("savedNote").textContent="Changes save on this device",2000); });
+function monthName(m){
+  const d0=new Date((P.startDate||todayISO())+"T00:00:00"); const d=new Date(d0.getTime()+m*MONTH_DAYS*86400000);
+  return d.toLocaleDateString("en-GB",{month:"short",year:"numeric"});
+}
+const curMonthRaw = () => { const d0=new Date(P.startDate+"T00:00:00"), now=new Date(todayISO()+"T00:00:00"); return now<d0 ? -1 : monthOf(todayISO()); };
+const curMonth = () => Math.min(Math.max(curMonthRaw(),0), P.horizon);
 
-/* ---------- Simulation ---------- */
+/* ================= Projection model ================= */
 function simulate(p, keepPct){
   const keep=keepPct/100, fin=p.finish/100, ff=1+p.feedChange/100;
   const interval = 12/Math.max(0.5,p.littersYear);
   const setup = p.building + p.equipment + p.startSows*p.sowCost;
   let cash = p.capital - setup;
-  let cohorts=[{n:p.startSows, next:Math.max(1,p.firstFarrow), first:true}];
-  let nursing=[], growers=[], gilts=[];
-  const rows=[{m:0, cash, rev:0, cost:0, profit:0, sows:p.startSows, giltN:0, nursingPig:0, growN:0, worth:cash+p.startSows*p.sowValue}];
+  let cohorts=[{n:p.startSows, next:Math.max(1,p.firstFarrow), first:true}], nursing=[], growers=[], gilts=[];
+  const rows=[{m:0, cash, rev:0, cost:setup, profit:-setup, sows:p.startSows, giltN:0, nursingPig:0, growN:0, litters:0, born:0, weanSold:0, finSold:0, kept:0, worth:cash+p.startSows*p.sowValue, pigValue:p.startSows*p.sowValue, feed:0, ai:0, vet:0, transport:0, labour:0, space:p.startSows*5}];
   for(let m=1;m<=p.horizon;m++){
-    let rev=0, feed=0, ai=0, vet=0, transport=0, litters=0, born=0, weanSold=0, finSold=0, kept=0;
+    let rev=0, ai=0, vet=0, transport=0, litters=0, born=0, weanSold=0, finSold=0, kept=0, weanRev=0, finRev=0;
     gilts = gilts.filter(g=>{ if(g.at<=m){ cohorts.push({n:g.n, next:m, first:false}); return false;} return true; });
     for(const c of cohorts){
       if(c.next < m+1){
@@ -301,139 +314,564 @@ function simulate(p, keepPct){
     nursing = nursing.filter(x=>{
       if(x.at<=m){
         const k=x.n*0.5*keep, rest=x.n-k, toFinish=rest*fin, sell=rest-toFinish;
-        rev+=sell*p.weanerPrice; transport+=sell*p.transWeaner; weanSold+=sell; kept+=k;
+        rev+=sell*p.weanerPrice; weanRev+=sell*p.weanerPrice; transport+=sell*p.transWeaner; weanSold+=sell; kept+=k;
         if(toFinish>0) growers.push({n:toFinish*(1-p.finMort/100), at:m+Math.max(1,p.finishMonths)});
         if(k>0) gilts.push({n:k, at:m+Math.max(1,p.giltMonths)});
         return false;
       } return true;
     });
-    growers = growers.filter(g=>{
-      if(g.at<=m){ rev+=g.n*p.finisherPrice; transport+=g.n*p.transFinisher; finSold+=g.n; return false; } return true;
-    });
-    const sows=cohorts.reduce((a,c)=>a+c.n,0);
-    const nursingLitters=nursing.reduce((a,x)=>a+x.litters,0);
-    const nursingPig=nursing.reduce((a,x)=>a+x.n,0);
-    const giltN=gilts.reduce((a,g)=>a+g.n,0);
-    const growN=growers.reduce((a,g)=>a+g.n,0);
-    feed = (sows*p.feedSow + nursingLitters*p.feedCreep + giltN*p.feedGilt + growN*p.feedFinisher)*ff;
+    growers = growers.filter(g=>{ if(g.at<=m){ rev+=g.n*p.finisherPrice; finRev+=g.n*p.finisherPrice; transport+=g.n*p.transFinisher; finSold+=g.n; return false; } return true; });
+    const sows=cohorts.reduce((a,c)=>a+c.n,0), nursingLitters=nursing.reduce((a,x)=>a+x.litters,0), nursingPig=nursing.reduce((a,x)=>a+x.n,0);
+    const giltN=gilts.reduce((a,g)=>a+g.n,0), growN=growers.reduce((a,g)=>a+g.n,0);
+    const feed=(sows*p.feedSow + nursingLitters*p.feedCreep + giltN*p.feedGilt + growN*p.feedFinisher)*ff;
     vet += sows*p.vetSow;
-    const workers=Math.max(1,Math.ceil(sows/Math.max(1,p.sowsPerWorker)));
-    const labour=workers*p.wage;
-    const cost=feed+ai+vet+transport+labour+p.other;
-    const profit=rev-cost; cash+=profit;
+    const labour=Math.max(1,Math.ceil(sows/Math.max(1,p.sowsPerWorker)))*p.wage;
+    const cost=feed+ai+vet+transport+labour+p.other, profit=rev-cost; cash+=profit;
     const pigValue = sows*p.sowValue + giltN*p.giltValue + growN*p.weanerPrice + nursingPig*p.weanerPrice*0.5;
-    const space = sows*5 + giltN*1.5 + growN*1.0;
-    rows.push({m,rev,cost,profit,cash,feed,ai,vet,transport,labour,sows,giltN,nursingPig,growN,litters,born,weanSold,finSold,kept,workers,pigValue,worth:cash+pigValue,space});
+    rows.push({m,rev,weanRev,finRev,cost,profit,cash,feed,ai,vet,transport,labour,sows,giltN,nursingPig,growN,litters,born,weanSold,finSold,kept,pigValue,worth:cash+pigValue,space:sows*5+giltN*1.5+growN});
   }
-  const ops=rows.slice(1);
-  const sum=k=>ops.reduce((a,r)=>a+r[k],0);
+  const ops=rows.slice(1), sum=k=>ops.reduce((a,r)=>a+r[k],0);
   let minCash=Infinity,minM=0; rows.forEach(r=>{ if(r.cash<minCash){minCash=r.cash;minM=r.m;} });
   const pay=ops.find(r=>r.cash>=p.capital);
-  const last=rows[rows.length-1];
   return {rows, setup, rev:sum("rev"), cost:sum("cost"), profit:sum("profit"), sold:sum("weanSold")+sum("finSold"),
-    minCash, minM, payback: pay?pay.m:null, last, peakSpace:Math.max(...ops.map(r=>r.space)), keptTotal:sum("kept")};
+    weanSold:sum("weanSold"), finSold:sum("finSold"), minCash, minM, payback:pay?pay.m:null, last:rows[rows.length-1], peakSpace:Math.max(...rows.map(r=>r.space))};
 }
 
-/* ---------- Charts ---------- */
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-let charts={};
-function baseOpts(stacked){
-  const grid=css("--line"), tick=css("--muted");
-  return {responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:"index",intersect:false},
-    plugins:{legend:{display:false}, tooltip:{callbacks:{}}},
-    scales:{x:{stacked, grid:{display:false}, ticks:{color:tick, maxRotation:0, autoSkip:true, maxTicksLimit:12}, title:{display:true,text:"Month",color:tick}},
-            y:{stacked, grid:{color:grid}, border:{display:false}, ticks:{color:tick}}}};
-}
-const kTick = v => Math.abs(v)>=1000 ? (v<0?"−":"")+"K"+Math.round(Math.abs(v)/1000)+"k" : "K"+v;
-function buildCharts(){
-  Object.values(charts).forEach(c=>c.destroy());
-  Chart.defaults.font.family = css("--f-body") || "system-ui";
-  Chart.defaults.color = css("--muted");
-  const o1=baseOpts(false); o1.scales.y.ticks.callback=kTick;
-  o1.plugins.tooltip.callbacks.label=c=>`${c.dataset.label}: ${fmtK(c.parsed.y)}`;
-  charts.cash=new Chart($("cashChart"),{type:"line",data:{labels:[],datasets:[
-    {label:"Your plan",data:[],borderColor:css("--plan"),backgroundColor:css("--plan-soft"),fill:"origin",borderWidth:2.5,pointRadius:0,tension:.25},
-    {label:"Sell everything",data:[],borderColor:css("--alt"),borderDash:[6,4],borderWidth:2,pointRadius:0,tension:.25,fill:false}]},options:o1});
-  const o2=baseOpts(false); o2.scales.y.ticks.callback=kTick;
-  o2.plugins.tooltip.callbacks.label=c=>`${c.dataset.label}: ${fmtK(c.parsed.y)}`;
-  charts.flow=new Chart($("flowChart"),{type:"bar",data:{labels:[],datasets:[
-    {type:"line",label:"Profit",data:[],borderColor:css("--accent"),backgroundColor:css("--accent"),borderWidth:2,pointRadius:2,tension:.2,order:0},
-    {label:"Sales",data:[],backgroundColor:css("--plan"),borderRadius:3,order:1},
-    {label:"Running costs",data:[],backgroundColor:css("--cost"),borderRadius:3,order:2}]},options:o2});
-  const o3=baseOpts(true); o3.plugins.tooltip.callbacks.label=c=>`${c.dataset.label}: ${fmtN(c.parsed.y)}`;
-  const area=(label,v)=>({label,data:[],backgroundColor:css(v),borderColor:css(v),fill:true,pointRadius:0,borderWidth:1,tension:.2});
-  charts.herd=new Chart($("herdChart"),{type:"line",data:{labels:[],datasets:[
-    area("Breeding sows","--herd1"),area("Gilts growing up","--herd2"),area("Piglets with sows","--herd3"),area("Growers being finished","--herd4")]},options:o3});
-}
-
-/* ---------- Render ---------- */
-function kpi(label,val,sub,cls=""){return `<div class="kpi"><span class="k-label">${label}</span><span class="k-val num ${cls}">${val}</span><span class="k-sub">${sub}</span></div>`}
-function run(){
-  ["keep","finish"].forEach(id=>$(id+"Out").textContent=P[id]+"%");
-  $("feedChangeOut").textContent=(P.feedChange>0?"+":"")+P.feedChange+"%";
-  $("horizonOut").textContent=P.horizon+" months";
-  const A=simulate(P,P.keep), B=simulate(P,0), H=P.horizon, L=A.last;
-
-  $("kpis").innerHTML =
-    kpi(`Cash at month ${H}`, fmtK(L.cash), `Started with ${fmtK(P.capital)}`, L.cash<0?"neg":"") +
-    kpi("Cash + value of pigs", fmtK(L.worth), `${fmtK(L.pigValue)} is in pigs`) +
-    kpi("Breeding sows at end", fmtN(L.sows), `Up from ${P.startSows}. ${fmtN(L.giltN)} gilts still growing`) +
-    kpi("Operating profit", fmtK(A.profit), `Sales ${fmtK(A.rev)} − costs ${fmtK(A.cost)}`, A.profit<0?"neg":"pos") +
-    kpi("Lowest cash point", fmtK(A.minCash), A.minM===0?"Right after setup":`In month ${A.minM}`, A.minCash<0?"neg":"") +
-    kpi("Pigs sold", fmtN(A.sold), `${fmtN(A.rows.reduce((a,r)=>a+(r.weanSold||0),0))} weaners, ${fmtN(A.rows.reduce((a,r)=>a+(r.finSold||0),0))} finished`);
-
-  const usable=P.houseArea*0.75, pct=A.peakSpace/usable*100, al=[];
-  if(A.minCash<0) al.push(`<span class="chip bad">Cash runs out in month ${A.rows.find(r=>r.cash<0).m}. Add money, sell more as weaners, or keep fewer gilts.</span>`);
-  else if(A.minCash<P.capital*0.1) al.push(`<span class="chip warn">Cash gets tight: lowest is ${fmtK(A.minCash)} in month ${A.minM}</span>`);
-  else al.push(`<span class="chip ok">Cash never runs out over ${H} months</span>`);
-  al.push(A.payback?`<span class="chip ok">All starting money back by month ${A.payback}</span>`:`<span class="chip warn">Starting money not yet fully back in cash within ${H} months</span>`);
-  if(pct>100) al.push(`<span class="chip bad">House over capacity: needs ~${fmtN(A.peakSpace)} m² of ${fmtN(usable)} m² usable. Plan another pen.</span>`);
-  else if(pct>80) al.push(`<span class="chip warn">House ${Math.round(pct)}% full at peak. Plan expansion soon.</span>`);
-  $("alerts").innerHTML=al.join("");
-  $("spaceSub").textContent=`Peak space use ${fmtN(A.peakSpace)} m² of ~${fmtN(usable)} m² usable (75% of floor)`;
-
-  const scen=(name,col,S,mine)=>`<div class="scen${mine?" mine":""}"><h3><i style="background:${col}"></i>${name}</h3>
-    <div class="row"><span>Cash at month ${H}</span><b>${fmtK(S.last.cash)}</b></div>
-    <div class="row"><span>Value of pigs on farm</span><b>${fmtK(S.last.pigValue)}</b></div>
-    <div class="row"><span>Cash + pigs</span><b>${fmtK(S.last.worth)}</b></div>
-    <div class="row"><span>Breeding sows</span><b>${fmtN(S.last.sows)} (+${fmtN(S.last.giltN)} gilts)</b></div>
-    <div class="row"><span>Lowest cash</span><b>${fmtK(S.minCash)}</b></div></div>`;
-  $("compareSub").textContent=`Same prices and costs, different keep rate`;
-  $("compare").innerHTML=scen(`Your plan: keep ${P.keep}% of gilts`,"var(--plan)",A,true)+scen("Sell everything: keep 0%","var(--alt)",B,false);
-  const dCash=A.last.cash-B.last.cash, dWorth=A.last.worth-B.last.worth;
-  $("verdict").innerHTML = P.keep===0 ? "Move the <b>Gilts kept for breeding</b> slider above 0% to see how reinvesting compares."
-    : `Keeping ${P.keep}% of gilts leaves you <b>${fmtK(Math.abs(dCash))} ${dCash<0?"less":"more"} cash</b> but <b>${fmtK(Math.abs(dWorth))} ${dWorth>=0?"more":"less"} in cash + pigs</b> at month ${H}, with <b>${fmtN(A.last.sows-B.last.sows)} extra sows</b> earning from then on.`;
-
-  const labels=A.rows.map(r=>r.m);
-  charts.cash.data.labels=labels; charts.cash.data.datasets[0].data=A.rows.map(r=>r.cash); charts.cash.data.datasets[1].data=B.rows.map(r=>r.cash); charts.cash.update();
-  const ops=A.rows.slice(1);
-  charts.flow.data.labels=ops.map(r=>r.m);
-  charts.flow.data.datasets[0].data=ops.map(r=>r.profit); charts.flow.data.datasets[1].data=ops.map(r=>r.rev); charts.flow.data.datasets[2].data=ops.map(r=>-r.cost); charts.flow.update();
-  charts.herd.data.labels=labels;
-  ["sows","giltN","nursingPig","growN"].forEach((k,i)=>charts.herd.data.datasets[i].data=A.rows.map(r=>Math.round(r[k]*10)/10));
-  charts.herd.update();
-
-  // Year table
-  let yt=`<thead><tr><th>Year</th><th>Sales</th><th>Feed</th><th>Labour</th><th>AI, vet & transport</th><th>Profit</th><th>Cash at end</th><th>Sows at end</th></tr></thead><tbody>`;
-  for(let y=0;y*12<H;y++){
-    const rs=ops.filter(r=>r.m>y*12&&r.m<=(y+1)*12); if(!rs.length) break;
-    const s=k=>rs.reduce((a,r)=>a+r[k],0), e=rs[rs.length-1];
-    const label = rs.length<12?`Year ${y+1} (${rs.length} mo)`:`Year ${y+1}`;
-    yt+=`<tr><td>${label}</td><td>${fmtK(s("rev"))}</td><td>${fmtK(s("feed"))}</td><td>${fmtK(s("labour"))}</td><td>${fmtK(s("ai")+s("vet")+s("transport"))}</td><td class="${s("profit")<0?"neg":"pos"}">${fmtK(s("profit"))}</td><td>${fmtK(e.cash)}</td><td>${fmtN(e.sows)}</td></tr>`;
+/* ================= Actuals from logged entries ================= */
+function actuals(H){
+  const z=()=>Array(H+1).fill(0);
+  const A={sales:z(), exp:z(), born:z(), still:z(), litters:z(), sold:z(), weaned:z(), kept:z(), n:z()};
+  for(const e of EVENTS){
+    const m=Math.min(monthOf(e.date),H);
+    A.n[m]++;
+    if(e.type==="litter"){ A.litters[m]++; A.born[m]+=+e.born||0; A.still[m]+=+e.still||0; }
+    else if(e.type==="weaned"){ A.weaned[m]+=+e.weaned||0; A.kept[m]+=+e.kept||0; }
+    else if(e.type==="sold"){ A.sold[m]+=+e.count||0; A.sales[m]+=+e.amount||0; }
+    else if(e.type==="expense"){ A.exp[m]+=+e.amount||0; }
   }
-  yt+=`<tr><td>Setup (month 0)</td><td>–</td><td colspan="4">House, equipment and ${P.startSows} sows</td><td class="neg">${fmtK(-A.setup)}</td><td></td></tr></tbody>`;
-  $("yearTbl").innerHTML=yt;
+  A.cash=[]; let c=P.capital; for(let m=0;m<=H;m++){ c+=A.sales[m]-A.exp[m]; A.cash.push(c); }
+  return A;
+}
+const cumTo = (arr,m) => arr.slice(0,m+1).reduce((a,b)=>a+b,0);
 
-  let mt=`<thead><tr><th>Month</th><th>Sows</th><th>Litters</th><th>Weaners sold</th><th>Finished sold</th><th>Gilts kept</th><th>Money in</th><th>Money out</th><th>Profit</th><th>Cash</th></tr></thead><tbody>`;
-  mt+=`<tr><td>0 (setup)</td><td>${P.startSows}</td><td>–</td><td>–</td><td>–</td><td>–</td><td>${fmtK(P.capital)}</td><td>${fmtK(A.setup)}</td><td>–</td><td>${fmtK(A.rows[0].cash)}</td></tr>`;
-  ops.forEach(r=>{ mt+=`<tr><td>${r.m}</td><td>${fmtN(r.sows)}</td><td>${r.litters?fmtN(r.litters):"–"}</td><td>${r.weanSold?fmtN(r.weanSold):"–"}</td><td>${r.finSold?fmtN(r.finSold):"–"}</td><td>${r.kept?fmtN(r.kept):"–"}</td><td>${fmtK(r.rev)}</td><td>${fmtK(r.cost)}</td><td class="${r.profit<0?"neg":"pos"}">${fmtK(r.profit)}</td><td class="${r.cash<0?"neg":""}">${fmtK(r.cash)}</td></tr>`; });
-  $("monthTbl").innerHTML=mt+"</tbody>";
+/* ================= Storage: account (db) or this device ================= */
+const S = {db:null, mode:"local", canEdit:true, ready:false, planRef:null, saveT:null};
+function readLocal(){
+  try{ const s=JSON.parse(localStorage.getItem(LKEY)||"null"); if(s) return s; }catch(e){}
+  try{ const old=JSON.parse(localStorage.getItem("pig-profit-planner-v1")||"null"); if(old) return {p:old, setupDone:false, events:[]}; }catch(e){}
+  return null;
+}
+function writeLocal(){ try{ localStorage.setItem(LKEY, JSON.stringify({p:P, setupDone:SETUP_DONE, events:S.mode==="local"?EVENTS:[]})); }catch(e){} }
+function savePlan(){
+  writeLocal();
+  if(S.mode!=="db" || !S.canEdit) return;
+  clearTimeout(S.saveT);
+  S.saveT=setTimeout(()=>{ S.planRef.set({p:{...P}, setupDone:SETUP_DONE, updatedAt:Date.now()}).catch(e=>toast(e && e.code==="quota_exceeded"?"Storage is full":"Couldn't save. Check your connection.")); },700);
+}
+async function addEvent(ev){
+  ev.createdAt=Date.now();
+  if(S.mode==="db"){
+    try{ await S.db.collection("events").add(ev); }
+    catch(e){ toast(e && e.code==="quota_exceeded" ? "Storage is full: delete old entries first" : "Couldn't save. Check your connection."); return false; }
+  } else { ev.id="l"+ev.createdAt+Math.random().toString(36).slice(2,6); EVENTS.push(ev); sortEvents(); writeLocal(); onData(); }
+  return true;
+}
+async function deleteEvent(id){
+  if(S.mode==="db"){ try{ await S.db.collection("events").doc(id).delete(); }catch(e){ toast("Couldn't delete. Try again."); } }
+  else { EVENTS=EVENTS.filter(e=>e.id!==id); writeLocal(); onData(); }
+}
+function sortEvents(){ EVENTS.sort((a,b)=> (b.date||"").localeCompare(a.date||"") || (b.createdAt||0)-(a.createdAt||0)); }
+function syncText(){
+  const t = S.mode==="db" ? (S.canEdit ? "Saved to your account. Syncs across phone, tablet and computer." : "View only. You can see this farm's records but not change them.") : "Saved on this device only.";
+  $("syncSide").textContent=t; return t;
 }
 
-syncInputs();
-function start(){ if(window.Chart){ buildCharts(); } else { charts={cash:{data:{datasets:[{},{}]},update(){}},flow:{data:{datasets:[{},{},{}]},update(){}},herd:{data:{datasets:[{},{},{},{}]},update(){}}}; } run(); }
-start();
-const rebuild=()=>{ if(window.Chart){ buildCharts(); run(); } };
+async function initStore(){
+  const local=readLocal();
+  if(local){ P={...DEFAULTS,...local.p}; SETUP_DONE=!!local.setupDone; EVENTS=(local.events||[]); sortEvents(); }
+  route();
+  let db=null, user=null;
+  try{ if(window.claude && window.claude.use){ [db,user]=await Promise.all([window.claude.use("db"), window.claude.use("user")]); } }catch(e){}
+  if(user){ try{ S.canEdit = await user.canEdit(); }catch(e){} }
+  if(!db){ S.ready=true; syncText(); return; }
+  S.db=db; S.mode="db"; S.planRef=db.doc("farm/plan");
+  document.getElementById("app").classList.toggle("readonly", !S.canEdit);
+  const localEvents = EVENTS.slice();
+  let firstPlan=true;
+  S.planRef.onSnapshot(snap=>{
+    if(snap.exists){
+      const d=snap.data(); if(!snap.metadata.hasPendingWrites){ P={...DEFAULTS,...(d.p||{})}; SETUP_DONE=!!d.setupDone; writeLocal(); }
+    } else if(firstPlan && !snap.metadata.fromCache && local && local.setupDone && S.canEdit){
+      savePlan(); // move this device's plan into the account
+      localEvents.forEach(ev=>{ const {id,...rest}=ev; db.collection("events").add(rest).catch(()=>{}); });
+    }
+    if(!snap.metadata.fromCache || snap.exists){ const wasReady=S.ready; S.ready=true; firstPlan=false; if(!wasReady) route(); else onData(true); }
+  }, ()=>{ S.ready=true; route(); });
+  db.collection("events").onSnapshot(snap=>{
+    EVENTS=snap.docs.map(d=>({id:d.id, ...d.data()})); sortEvents(); onData();
+  }, ()=>{});
+  setTimeout(()=>{ if(!S.ready){ S.ready=true; route(); } }, 5000);
+  syncText();
+}
+
+/* ================= Router ================= */
+const VIEWS = ["home","timeline","log","money","plan","setup"];
+let current = null;
+function route(){
+  let v=(location.hash||"").slice(1);
+  if(!VIEWS.includes(v)) v="home";
+  if(!SETUP_DONE && S.canEdit && v!=="setup" && (S.ready || !readLocal())){ if(S.ready||S.mode==="local"){ v="setup"; } }
+  if(!S.canEdit && (v==="log"||v==="setup")) v="home";
+  if(v==="setup" && !S.ready && S.mode!=="local" && !readLocal()){ $("view").innerHTML=`<p class="muted">Loading your farm…</p>`; return; }
+  current=v;
+  document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  destroyCharts();
+  ({home:viewHome, timeline:viewTimeline, log:viewLog, money:viewMoney, plan:viewPlan, setup:viewSetup})[v]();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+function onData(planChanged){
+  syncText();
+  if(current==="home") viewHome();
+  else if(current==="timeline") viewTimeline();
+  else if(current==="money") viewMoney();
+  else if(current==="log") renderRecent();
+  else if(current==="plan" && planChanged){ syncPlanInputs(); runPlan(); }
+}
+
+/* ================= Charts ================= */
+let charts=[];
+function destroyCharts(){ charts.forEach(c=>c.destroy()); charts=[]; }
+const kTick = v => Math.abs(v)>=1000 ? (v<0?"−":"")+"K"+Math.round(Math.abs(v)/1000)+"k" : "K"+v;
+function chartOpts(stacked, money=true){
+  const tick=css("--muted"), grid=css("--line");
+  return {responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:"index",intersect:false},
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${money?fmtK(c.parsed.y):fmtN(c.parsed.y)}`}}},
+    scales:{x:{stacked, grid:{display:false}, ticks:{color:tick, maxRotation:0, autoSkip:true, maxTicksLimit:12}, title:{display:true,text:"Month",color:tick}},
+            y:{stacked, grid:{color:grid}, border:{display:false}, ticks:{color:tick, callback: money?kTick:undefined}}}};
+}
+function makeChart(canvas, cfg){ if(!window.Chart || !canvas) return; Chart.defaults.font.family="Inter, system-ui, sans-serif"; charts.push(new Chart(canvas, cfg)); }
+const rebuild=()=>{ if(current) route(); };
 try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",rebuild); }catch(e){}
 new MutationObserver(rebuild).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+/* ================= Shared bits ================= */
+function topbar(title, sub){
+  return `<div class="topbar"><div class="brand"><img src="lenmat-logo.png" alt="Lenmat Farms logo"><div><h1>${title}</h1>${sub?`<div class="muted" style="font-size:14px">${sub}</div>`:""}</div></div></div>`;
+}
+function delta(actual, plan, higherIsGood=true, money=true){
+  const d=actual-plan; if(Math.abs(d) < (money?1:0.5)) return `<span class="d good">On plan</span>`;
+  const good = higherIsGood ? d>0 : d<0;
+  const txt = (d>0?"+":"−") + (money?fmtK(Math.abs(d)).replace("−",""):fmtN(Math.abs(d)));
+  return `<span class="d ${good?"good":"warn"}">Plan ${money?fmtK(plan):fmtN(plan)} · ${txt}</span>`;
+}
+function milestones(sim, from, to){
+  const out=[]; const R=sim.rows;
+  for(let m=Math.max(from,1); m<=to && m<R.length; m++){
+    const r=R[m], prev=R[m-1];
+    if(r.sows-prev.sows>=0.5) out.push({m, t:`Kept gilts have first litters · sows ${fmtN(prev.sows)} → ${fmtN(r.sows)}`, c:"forest"});
+    if(Math.round(r.litters)>0) out.push({m, t:`${fmtN(r.litters)} sow${Math.round(r.litters)===1?"":"s"} due to give birth · about ${fmtN(r.born)} piglets`, c:"forest"});
+    if(Math.round(r.weanSold)>0) out.push({m, t:`Sell ${fmtN(r.weanSold)} weaners · ${fmtK(r.weanRev)}`, c:"chili"});
+    if(Math.round(r.kept)>0) out.push({m, t:`Keep ${fmtN(r.kept)} gilt${Math.round(r.kept)===1?"":"s"} for breeding`, c:"forest"});
+    if(Math.round(r.finSold)>0) out.push({m, t:`Sell ${fmtN(r.finSold)} finished pigs · ${fmtK(r.finRev)}`, c:"chili"});
+  }
+  return out;
+}
+
+/* ================= HOME ================= */
+function viewHome(){
+  destroyCharts();
+  const sim=simulate(P,P.keep), H=P.horizon, A=actuals(H), raw=curMonthRaw(), cur=curMonth();
+  const hasEvents=EVENTS.length>0;
+  const planCash=sim.rows[cur].cash, actCash=A.cash[cur];
+  const sub = raw<0 ? `Plan starts ${new Date(P.startDate+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}` : `Month ${cur} of ${H} · ${monthName(cur)}`;
+  const pBorn=cumTo(sim.rows.map(r=>r.born),cur), pSold=cumTo(sim.rows.map(r=>r.weanSold+r.finSold),cur), pRev=cumTo(sim.rows.map(r=>r.rev),cur), pCost=cumTo(sim.rows.map(r=>r.cost),cur);
+  const aBorn=cumTo(A.born,cur), aSold=cumTo(A.sold,cur), aRev=cumTo(A.sales,cur), aExp=cumTo(A.exp,cur);
+  const up=milestones(sim, cur+1, H).slice(0,4);
+  const recent=EVENTS.slice(0,5);
+  const cashDiff=actCash-planCash;
+  $("view").innerHTML = `
+    ${topbar("My pig farm", sub)}
+    ${!hasEvents?`<div class="callout"><b>Nothing recorded yet.</b> Log your set-up costs, litters, sales and expenses as they happen, and every number here is compared with your plan. ${S.canEdit?`<a href="#log">Log the first entry</a>`:""}</div>`:""}
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><span class="label">Cash in the bank</span>${hasEvents?`<span class="d ${cashDiff>=0?"good":"warn"}" style="font-size:13px;font-weight:700">${cashDiff>=0?fmtK(cashDiff).replace("−","")+" above plan":fmtK(-cashDiff)+" below plan"}</span>`:`<span class="muted" style="font-size:13px">Plan for month ${cur}</span>`}</div>
+        <div class="big">${fmtK(hasEvents?actCash:planCash)}</div>
+        <div class="chart-box"><canvas id="homeCash" aria-label="Cash by month, plan and actual"></canvas></div>
+        <div class="legend"><span><i style="background:var(--forest)"></i>Actual</span><span><i style="background:var(--plan)"></i>Plan</span></div>
+      </section>
+      <section class="card">
+        <h2>Coming up</h2>
+        <div class="list">${up.length?up.map(x=>`<div class="list-row" style="justify-content:flex-start"><span class="when" style="color:var(--${x.c})">Mo ${x.m}</span><span class="t">${x.t}<br><span class="muted" style="font-size:13px">${monthName(x.m)}</span></span></div>`).join(""):`<p class="muted">No more planned events before month ${H}.</p>`}</div>
+        <a class="linkbtn" href="#timeline" style="align-self:flex-start">See the full timeline</a>
+      </section>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="label">Piglets born</span><span class="v">${fmtN(aBorn)}</span>${delta(aBorn,pBorn,true,false)}</div>
+      <div class="tile"><span class="label">Pigs sold</span><span class="v">${fmtN(aSold)}</span>${delta(aSold,pSold,true,false)}</div>
+      <div class="tile"><span class="label">Sales</span><span class="v">${fmtK(aRev)}</span>${delta(aRev,pRev,true)}</div>
+      <div class="tile"><span class="label">Spending</span><span class="v">${fmtK(aExp)}</span>${delta(aExp,pCost,false)}</div>
+    </div>
+    <section class="card">
+      <div class="card-head"><h2>Latest entries</h2><a href="#money" class="linkbtn">All entries</a></div>
+      ${recent.length?`<div class="list">${recent.map(evRow).join("")}</div>`:`<p class="muted">Entries you log appear here.</p>`}
+    </section>
+    <p class="muted" style="font-size:12px">${esc(syncText())}</p>`;
+  const labels=sim.rows.map(r=>r.m);
+  makeChart($("homeCash"),{type:"line",data:{labels,datasets:[
+    {label:"Plan",data:sim.rows.map(r=>r.cash),borderColor:css("--plan"),borderDash:[6,4],borderWidth:2,pointRadius:0,tension:.25},
+    {label:"Actual",data:hasEvents?A.cash.map((v,i)=>i<=cur?v:null):[],borderColor:css("--forest"),borderWidth:3,pointRadius:0,tension:.25}
+  ]},options:chartOpts(false)});
+}
+function evText(e){
+  if(e.type==="litter") return {t:`Litter · ${esc(e.sow||"sow")}`, s:`${fmtN(+e.born||0)} born alive${+e.still?`, ${fmtN(+e.still)} stillborn`:""}`, v:""};
+  if(e.type==="weaned") return {t:"Weaned", s:`${fmtN(+e.weaned||0)} piglets${+e.kept?`, ${fmtN(+e.kept)} gilts kept`:""}`, v:""};
+  if(e.type==="sold") return {t:`Sold · ${esc(e.what||"pigs")}`, s:`${fmtN(+e.count||0)} pigs`, v:`<b class="good num">+${fmtK(+e.amount||0)}</b>`};
+  return {t:`Expense · ${esc(e.cat||"Other")}`, s:esc(e.note||""), v:`<b class="num">−${fmtK(+e.amount||0).replace("−","")}</b>`};
+}
+function evRow(e){
+  const x=evText(e); const d=new Date((e.date||todayISO())+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  return `<div class="list-row"><div class="t"><b>${x.t}</b><span class="muted" style="font-size:13px">${esc(d)} · month ${monthOf(e.date)}${x.s?" · "+x.s:""}</span></div>${x.v}</div>`;
+}
+
+/* ================= TIMELINE ================= */
+function viewTimeline(){
+  const sim=simulate(P,P.keep), H=P.horizon, A=actuals(H), cur=curMonth(), raw=curMonthRaw(), R=sim.rows;
+  const items=[];
+  for(let m=0;m<=H;m++){
+    const r=R[m], prev=R[m-1]||r, plan=[];
+    if(m===0) plan.push(`Build the house, buy equipment and ${P.startSows} in-pig sows · ${fmtK(sim.setup)}`);
+    else{
+      if(r.sows-prev.sows>=0.5) plan.push(`Kept gilts have first litters · sows ${fmtN(prev.sows)} → ${fmtN(r.sows)}`);
+      if(Math.round(r.litters)>0) plan.push(`${fmtN(r.litters)} sows give birth · about ${fmtN(r.born)} piglets`);
+      if(Math.round(r.weanSold)>0) plan.push(`Sell ${fmtN(r.weanSold)} weaners · ${fmtK(r.weanRev)}`);
+      if(Math.round(r.kept)>0) plan.push(`Keep ${fmtN(r.kept)} gilts for breeding`);
+      if(Math.round(r.finSold)>0) plan.push(`Sell ${fmtN(r.finSold)} finished pigs · ${fmtK(r.finRev)}`);
+    }
+    if(m===sim.minM && sim.minCash<P.capital*0.1) plan.push(`Hardest month for cash · ${fmtK(sim.minCash)}`);
+    if(m===H) plan.push(`Goal: ${fmtN(r.sows)} sows and ${fmtK(r.cash)} in the bank`);
+    const isNow = raw>=0 && m===cur;
+    if(!plan.length && !A.n[m] && !isNow) continue;
+    let status="future";
+    if(raw>=0 && m<=cur){
+      const pBorn=r.born, pSold=r.weanSold+r.finSold;
+      if(!A.n[m]) status = (pBorn>=1||pSold>=1||m===0) && m<cur ? "none" : "future";
+      else{
+        const okBorn = pBorn<1 || A.born[m] >= pBorn*0.9, okSold = pSold<1 || A.sold[m] >= pSold*0.9;
+        status = okBorn&&okSold ? "ok" : (m<cur?"off":"ok");
+      }
+    }
+    const act = A.n[m] ? [A.born[m]?`${fmtN(A.born[m])} born`:"", A.sold[m]?`${fmtN(A.sold[m])} sold for ${fmtK(A.sales[m])}`:"", A.exp[m]?`spent ${fmtK(A.exp[m])}`:""].filter(Boolean).join(" · ") : "";
+    items.push({m, plan, act, status, isNow});
+  }
+  const statusText={ok:"On plan",off:"Off plan",none:"Not recorded",future:""};
+  $("view").innerHTML = `
+    ${topbar("Farm timeline", `${H} months · ${P.startSows} sows to ${fmtN(sim.last.sows)}`)}
+    <div class="legend" style="font-size:13px">
+      <span><i class="dot-ok" style="width:10px;height:10px;border-radius:5px"></i>On plan</span>
+      <span><i class="dot-off" style="width:10px;height:10px;border-radius:5px"></i>Off plan</span>
+      <span><i class="dot-none" style="width:10px;height:10px;border-radius:5px;box-sizing:border-box"></i>Not recorded</span>
+      <span><i class="dot-future" style="width:10px;height:10px;border-radius:5px;box-sizing:border-box"></i>Coming</span>
+    </div>
+    <section class="card"><div class="tl">
+      ${items.map(it=>`<div class="tl-item ${it.isNow?"now":""} ${it.status==="future"&&!it.isNow?"future":""}">
+        <span class="tl-dot dot-${it.status}"></span>
+        <span class="label" ${it.isNow?'style="color:var(--forest)"':""}>Month ${it.m} · ${monthName(it.m)}${it.isNow?" · Now":""}${statusText[it.status]?` · ${statusText[it.status]}`:""}</span>
+        ${it.plan.map(t=>`<span class="tl-plan">${t}</span>`).join("")}
+        ${it.act?`<span class="tl-act">Recorded: ${it.act}</span>`:""}
+        ${it.isNow && S.canEdit?`<a class="btn primary small" href="#log" style="align-self:flex-start;margin-top:6px">Log for this month</a>`:""}
+      </div>`).join("")}
+    </div></section>`;
+}
+
+/* ================= LOG ================= */
+let logType="litter", logSow=null;
+function viewLog(){
+  const sowTags=Array.from({length:Math.max(1,Math.round(P.startSows))},(_,i)=>"S"+String(i+1).padStart(2,"0"));
+  if(!logSow) logSow=sowTags[0];
+  $("view").innerHTML = `
+    ${topbar("Log what happened", "Each entry updates your plan-versus-actual numbers")}
+    <div class="grid2">
+      <form class="card" id="logForm" novalidate>
+        <div class="seg" role="group" aria-label="What happened">
+          ${[["litter","Litter"],["weaned","Weaned"],["sold","Sold"],["expense","Expense"]].map(([k,l])=>`<button type="button" data-type="${k}" aria-pressed="${k===logType}">${l}</button>`).join("")}
+        </div>
+        <div class="field"><label for="lg_date">Date</label><div class="inp"><input id="lg_date" type="date" value="${todayISO()}"></div></div>
+
+        <div data-for="litter" class="form-grid">
+          <div class="field"><span class="lbl">Which sow?</span>
+            <div class="chips" id="sowChips">${sowTags.map(t=>`<button type="button" data-sow="${t}" aria-pressed="${t===logSow}">${t}</button>`).join("")}</div>
+            <div class="inp"><span>Other tag</span><input id="lg_sowOther" type="text" maxlength="20" placeholder="e.g. G07" aria-label="Other sow tag"></div>
+          </div>
+          <div class="card" style="padding:4px 16px;gap:0">
+            <div class="stepper"><div><b>Born alive</b><div class="muted" style="font-size:13px">Plan expects ${fmtN(P.bornAlive)}</div></div><div class="ctl"><button type="button" data-step="lg_born" data-d="-1" aria-label="One fewer born alive">−</button><output id="lg_born">${Math.round(P.bornAlive)}</output><button type="button" data-step="lg_born" data-d="1" aria-label="One more born alive">+</button></div></div>
+            <div class="stepper"><div><b>Stillborn</b><div class="muted" style="font-size:13px">Helps you spot health problems</div></div><div class="ctl"><button type="button" data-step="lg_still" data-d="-1" aria-label="One fewer stillborn">−</button><output id="lg_still">0</output><button type="button" data-step="lg_still" data-d="1" aria-label="One more stillborn">+</button></div></div>
+          </div>
+        </div>
+
+        <div data-for="weaned" class="form-grid two" hidden>
+          <div class="field"><label for="lg_weaned">Piglets weaned</label><div class="inp"><input id="lg_weaned" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div></div>
+          <div class="field"><label for="lg_kept">Gilts kept for breeding</label><div class="inp"><input id="lg_kept" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div></div>
+        </div>
+
+        <div data-for="sold" class="form-grid two" hidden>
+          <div class="field"><label for="lg_what">What did you sell?</label><div class="inp"><select id="lg_what"><option>Weaners</option><option>Finished pigs</option><option>Breeding stock</option><option>Cull sow</option><option>Other</option></select></div></div>
+          <div class="field"><label for="lg_count">How many</label><div class="inp"><input id="lg_count" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div></div>
+          <div class="field" style="grid-column:1/-1"><label for="lg_amount">Total money received</label><div class="inp"><span>K</span><input id="lg_amount" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div><span class="muted" style="font-size:13px" id="lg_priceHint"></span></div>
+        </div>
+
+        <div data-for="expense" class="form-grid two" hidden>
+          <div class="field"><label for="lg_cat">Type of cost</label><div class="inp"><select id="lg_cat">${["Feed","Vet & medicine","AI","Labour","Transport","Building & equipment","Buying pigs","Other"].map(c=>`<option>${c}</option>`).join("")}</select></div></div>
+          <div class="field"><label for="lg_eamount">Amount paid</label><div class="inp"><span>K</span><input id="lg_eamount" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div></div>
+          <div class="field" style="grid-column:1/-1"><label for="lg_note">Note (optional)</label><div class="inp"><input id="lg_note" type="text" maxlength="120" placeholder="e.g. 10 bags sow meal"></div></div>
+        </div>
+
+        <p id="lg_err" class="bad" style="margin:0;font-weight:600" hidden></p>
+        <button type="submit" class="btn primary block" id="lg_save">Save</button>
+      </form>
+      <section class="card"><h2>Recent entries</h2><div id="recent" class="list"></div></section>
+    </div>`;
+  const f=$("logForm");
+  const show=()=>{ f.querySelectorAll("[data-type]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.type===logType)));
+    f.querySelectorAll("[data-for]").forEach(d=>d.hidden=d.dataset.for!==logType);
+    $("lg_save").textContent={litter:"Save litter",weaned:"Save weaning",sold:"Save sale",expense:"Save expense"}[logType]; $("lg_err").hidden=true; };
+  f.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{logType=b.dataset.type; show();}));
+  f.querySelectorAll("[data-sow]").forEach(b=>b.addEventListener("click",()=>{logSow=b.dataset.sow; $("lg_sowOther").value=""; f.querySelectorAll("[data-sow]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));}));
+  f.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{const o=$(b.dataset.step); o.textContent=Math.max(0,(+o.textContent)+(+b.dataset.d));}));
+  const hint=()=>{ const what=$("lg_what").value, n=+$("lg_count").value||0; const price=what==="Weaners"?P.weanerPrice:what==="Finished pigs"?P.finisherPrice:0; $("lg_priceHint").textContent = price&&n ? `Plan price: ${fmtK(price)} each = ${fmtK(price*n)}` : ""; };
+  $("lg_what").addEventListener("change",hint); $("lg_count").addEventListener("input",hint);
+  f.addEventListener("submit", async ev=>{
+    ev.preventDefault();
+    const date=$("lg_date").value||todayISO(), err=$("lg_err");
+    const fail=m=>{err.textContent=m; err.hidden=false;};
+    let e={type:logType, date};
+    if(logType==="litter"){ const other=$("lg_sowOther").value.trim(); e.sow=other||logSow; e.born=+$("lg_born").textContent; e.still=+$("lg_still").textContent; if(e.born+e.still===0) return fail("Enter how many piglets were born."); }
+    if(logType==="weaned"){ e.weaned=Math.round(+$("lg_weaned").value||0); e.kept=Math.round(+$("lg_kept").value||0); if(!e.weaned) return fail("Enter how many piglets were weaned."); if(e.kept>e.weaned) return fail("Gilts kept can't be more than piglets weaned."); }
+    if(logType==="sold"){ e.what=$("lg_what").value; e.count=Math.round(+$("lg_count").value||0); e.amount=+$("lg_amount").value||0; if(!e.count) return fail("Enter how many pigs you sold."); if(!e.amount) return fail("Enter the total money received."); }
+    if(logType==="expense"){ e.cat=$("lg_cat").value; e.amount=+$("lg_eamount").value||0; e.note=$("lg_note").value.trim(); if(!e.amount) return fail("Enter the amount paid."); }
+    err.hidden=true; $("lg_save").disabled=true;
+    const ok=await addEvent(e); $("lg_save").disabled=false;
+    if(ok){ toast("Saved"); ["lg_weaned","lg_kept","lg_count","lg_amount","lg_eamount","lg_note","lg_sowOther"].forEach(id=>$(id).value=""); $("lg_still").textContent="0"; $("lg_born").textContent=Math.round(P.bornAlive); hint(); }
+  });
+  show(); renderRecent();
+}
+function renderRecent(){ const el=$("recent"); if(!el) return; el.innerHTML = EVENTS.length? EVENTS.slice(0,8).map(evRow).join("") : `<p class="muted">Nothing logged yet.</p>`; }
+
+/* ================= MONEY ================= */
+let confirmId=null;
+function viewMoney(){
+  const sim=simulate(P,P.keep), H=P.horizon, A=actuals(H), cur=curMonth(), raw=curMonthRaw();
+  const tSales=A.sales.reduce((a,b)=>a+b,0), tExp=A.exp.reduce((a,b)=>a+b,0);
+  const byCat={}; EVENTS.filter(e=>e.type==="expense").forEach(e=>byCat[e.cat||"Other"]=(byCat[e.cat||"Other"]||0)+(+e.amount||0));
+  const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  let rows=""; for(let m=0;m<=H;m++){ const r=sim.rows[m], past=raw>=0&&m<=cur;
+    rows+=`<tr class="${raw>=0&&m===cur?"cur":""}"><td>${m} · ${monthName(m)}</td><td>${fmtK(r.rev)}</td><td>${past?fmtK(A.sales[m]):""}</td><td>${fmtK(r.cost)}</td><td>${past?fmtK(A.exp[m]):""}</td><td>${fmtK(r.cash)}</td><td>${past?`<b>${fmtK(A.cash[m])}</b>`:""}</td></tr>`; }
+  $("view").innerHTML = `
+    ${topbar("Money", "Every kwacha in and out, against your plan")}
+    <div class="tiles">
+      <div class="tile"><span class="label">Money in</span><span class="v good">${fmtK(tSales)}</span></div>
+      <div class="tile"><span class="label">Money out</span><span class="v">${fmtK(tExp)}</span></div>
+      <div class="tile"><span class="label">Net so far</span><span class="v ${tSales-tExp<0?"warn":"good"}">${fmtK(tSales-tExp)}</span></div>
+      <div class="tile"><span class="label">Cash now</span><span class="v">${fmtK(A.cash[cur])}</span><span class="d muted">Starting money ${fmtK(P.capital)}</span></div>
+    </div>
+    ${cats.length?`<section class="card"><h2>Where the money went</h2><div class="list">${cats.map(([c,v])=>`<div class="list-row"><span>${esc(c)}</span><div style="display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end"><span style="height:8px;border-radius:4px;background:var(--forest);width:${Math.max(4,Math.round(v/cats[0][1]*140))}px"></span><b class="num">${fmtK(v)}</b></div></div>`).join("")}</div></section>`:""}
+    <section class="card">
+      <div class="card-head"><h2>Month by month</h2><span class="muted" style="font-size:13px">Plan vs actual. This month is highlighted.</span></div>
+      <div class="tbl-wrap" style="max-height:440px;overflow:auto"><table>
+        <thead><tr><th>Month</th><th>Plan in</th><th>Actual in</th><th>Plan out</th><th>Actual out</th><th>Plan cash</th><th>Actual cash</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+    </section>
+    <section class="card">
+      <h2>All entries</h2>
+      ${EVENTS.length?`<div class="list">${EVENTS.map(e=>{ const x=evText(e); const d=new Date((e.date||todayISO())+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+        return `<div class="list-row"><div class="t"><b>${x.t}</b><span class="muted" style="font-size:13px">${esc(d)}${x.s?" · "+x.s:""}</span></div><div style="display:flex;align-items:center;gap:10px">${x.v}${S.canEdit?(confirmId===e.id?`<button class="btn small danger" data-del="${esc(e.id)}">Confirm delete</button><button class="btn small" data-cancel="1">Keep</button>`:`<button class="btn small" data-ask="${esc(e.id)}" aria-label="Delete this entry">Delete</button>`):""}</div></div>`; }).join("")}</div>`:`<p class="muted">No entries yet. ${S.canEdit?`<a href="#log">Log your first one</a>.`:""}</p>`}
+    </section>`;
+  $("view").querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>{confirmId=b.dataset.ask; viewMoney();}));
+  $("view").querySelectorAll("[data-cancel]").forEach(b=>b.addEventListener("click",()=>{confirmId=null; viewMoney();}));
+  $("view").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{const id=b.dataset.del; confirmId=null; await deleteEvent(id); toast("Entry deleted");}));
+}
+
+/* ================= PLAN (what-ifs) ================= */
+function viewPlan(){
+  $("view").innerHTML = `
+    ${topbar("Plan & what-ifs", "Change any number to see the effect on profit and growth")}
+    <section class="card">
+      <div class="card-head"><h2>Main levers</h2>${S.canEdit?`<a class="btn small edit-only" href="#setup">Run set-up again</a>`:""}</div>
+      <div class="levers">
+        <div class="lever"><div class="lever-top"><label for="keep">Gilts kept for breeding</label><output id="keepOut" class="num"></output></div><input type="range" id="keep" min="0" max="100" step="5"><small>Your reinvestment rate: young females kept as future sows.</small></div>
+        <div class="lever"><div class="lever-top"><label for="finish">Raised to finish</label><output id="finishOut" class="num"></output></div><input type="range" id="finish" min="0" max="100" step="5"><small>Pigs grown to slaughter weight. The rest sell as weaners.</small></div>
+        <div class="lever"><div class="lever-top"><label for="feedChange">Feed price change</label><output id="feedChangeOut" class="num"></output></div><input type="range" id="feedChange" min="-30" max="60" step="5"><small>What if maize and soya prices rise or fall?</small></div>
+        <div class="lever"><div class="lever-top"><span style="font-weight:600;font-size:14px">Projection length</span><output id="horizonOut" class="num"></output></div>
+          <div class="seg" id="horizonSeg" role="group" aria-label="Projection length">${[12,18,24,36].map(h=>`<button type="button" data-h="${h}">${h} mo</button>`).join("")}</div></div>
+      </div>
+    </section>
+    <div class="kpis" id="kpis"></div>
+    <div class="alerts" id="alerts"></div>
+    <section class="card">
+      <div class="card-head"><h2>Reinvest or sell everything?</h2><span class="muted" style="font-size:13px">Same prices and costs, different keep rate</span></div>
+      <div class="compare" id="compare"></div>
+      <p class="callout" id="verdict" style="margin:0"></p>
+      <p class="muted" style="margin:0;font-size:14px">Think of your sows as money in a savings account. Each litter is the interest. Selling every gilt spends all the interest; keeping some reinvests it, so next year more sows earn for you. It starts slowly, because a kept gilt takes about 10 months to give her first litter.</p>
+    </section>
+    <div class="grid2">
+      <section class="card"><div class="card-head"><h2>Cash in the bank</h2></div>
+        <div class="legend"><span><i style="background:var(--forest)"></i>Your plan</span><span><i style="background:var(--maize)"></i>Sell everything</span></div>
+        <div class="chart-box"><canvas id="cashChart" aria-label="Cash by month for both scenarios"></canvas></div></section>
+      <section class="card"><div class="card-head"><h2>Herd on the farm</h2></div>
+        <div class="legend"><span><i style="background:var(--forest)"></i>Sows</span><span><i style="background:var(--sage)"></i>Gilts growing</span><span><i style="background:var(--maize)"></i>Piglets</span><span><i style="background:var(--soil)"></i>Growers</span></div>
+        <div class="chart-box"><canvas id="herdChart" aria-label="Herd by month"></canvas></div><p class="muted" id="spaceSub" style="margin:0;font-size:13px"></p></section>
+    </div>
+    <section class="card"><div class="card-head"><h2>Money in and out each month</h2><span class="muted" style="font-size:13px">Your plan, after set-up</span></div>
+      <div class="legend"><span><i style="background:var(--forest)"></i>Sales</span><span><i style="background:var(--plan)"></i>Running costs</span><span><i style="background:var(--chili)"></i>Profit</span></div>
+      <div class="chart-box"><canvas id="flowChart" aria-label="Monthly sales, costs and profit"></canvas></div></section>
+    <section class="card"><h2>Year by year</h2><div class="tbl-wrap"><table id="yearTbl"></table></div></section>
+    <section class="card"><div class="card-head"><h2>Your numbers</h2><span class="muted" style="font-size:13px">Rough Zambian estimates: replace them with real quotes</span></div>
+      <div class="inputs-grid">${FIELDS.map((g,i)=>`<details class="grp"${i<2?" open":""}><summary>${g.g}</summary>
+        ${g.items.map(([id,l,hint,unit,_,step])=>`<div class="pfield"><label for="pi_${id}">${l}${hint?`<small>${hint}</small>`:""}</label><div class="inp">${unit==="K"?"<span>K</span>":""}<input id="pi_${id}" data-k="${id}" type="number" inputmode="decimal" step="${step}" min="0">${unit&&unit!=="K"?`<span>${unit}</span>`:""}</div></div>`).join("")}
+        ${i===1?`<div class="pfield"><label for="pi_startDate">Date sows arrive<small>month 0 of the plan</small></label><div class="inp"><input id="pi_startDate" type="date"></div></div>`:""}
+      </details>`).join("")}</div>
+      <button class="btn small edit-only" id="resetBtn" type="button" style="align-self:flex-start">Reset numbers to defaults</button>
+    </section>`;
+  syncPlanInputs();
+  const ro=!S.canEdit;
+  $("view").querySelectorAll("input,select").forEach(x=>x.disabled=ro);
+  $("view").querySelectorAll("[data-k]").forEach(inp=>inp.addEventListener("input",()=>{ const v=parseFloat(inp.value); if(!isNaN(v)){P[inp.dataset.k]=v; savePlan(); runPlan();} }));
+  $("pi_startDate").addEventListener("change",e=>{ if(e.target.value){P.startDate=e.target.value; savePlan();} });
+  ["keep","finish","feedChange"].forEach(id=>$(id).addEventListener("input",e=>{P[id]=+e.target.value; savePlan(); runPlan();}));
+  $("horizonSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ if(ro) return; P.horizon=+b.dataset.h; savePlan(); syncPlanInputs(); runPlan();}));
+  $("resetBtn").addEventListener("click",()=>{ const sd=P.startDate; P={...DEFAULTS, startDate:sd}; savePlan(); syncPlanInputs(); runPlan(); toast("Numbers reset"); });
+  const o1=chartOpts(false), o2=chartOpts(false), o3=chartOpts(true,false);
+  makeChart($("cashChart"),{type:"line",data:{labels:[],datasets:[
+    {label:"Your plan",data:[],borderColor:css("--forest"),backgroundColor:css("--sage"),fill:"origin",borderWidth:2.5,pointRadius:0,tension:.25},
+    {label:"Sell everything",data:[],borderColor:css("--maize"),borderDash:[6,4],borderWidth:2,pointRadius:0,tension:.25,fill:false}]},options:o1});
+  const area=(label,v)=>({label,data:[],backgroundColor:css(v),borderColor:css(v),fill:true,pointRadius:0,borderWidth:1,tension:.2});
+  makeChart($("herdChart"),{type:"line",data:{labels:[],datasets:[area("Sows","--forest"),area("Gilts growing","--sage"),area("Piglets","--maize"),area("Growers","--soil")]},options:o3});
+  makeChart($("flowChart"),{type:"bar",data:{labels:[],datasets:[
+    {type:"line",label:"Profit",data:[],borderColor:css("--chili"),backgroundColor:css("--chili"),borderWidth:2,pointRadius:2,tension:.2,order:0},
+    {label:"Sales",data:[],backgroundColor:css("--forest"),borderRadius:3,order:1},
+    {label:"Running costs",data:[],backgroundColor:css("--plan"),borderRadius:3,order:2}]},options:o2});
+  runPlan();
+}
+function syncPlanInputs(){
+  FIELDS.forEach(g=>g.items.forEach(([id])=>{ const el=$("pi_"+id); if(el && document.activeElement!==el) el.value=P[id]; }));
+  const sd=$("pi_startDate"); if(sd && document.activeElement!==sd) sd.value=P.startDate;
+  ["keep","finish","feedChange"].forEach(id=>{ const el=$(id); if(el) el.value=P[id]; });
+  document.querySelectorAll("#horizonSeg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.h===P.horizon)));
+}
+function kpi(label,val,sub,cls=""){return `<div class="tile"><span class="label">${label}</span><span class="v ${cls}">${val}</span><span class="d muted">${sub}</span></div>`}
+function runPlan(){
+  if(!$("kpis")) return;
+  $("keepOut").textContent=P.keep+"%"; $("finishOut").textContent=P.finish+"%";
+  $("feedChangeOut").textContent=(P.feedChange>0?"+":"")+P.feedChange+"%"; $("horizonOut").textContent=P.horizon+" months";
+  const A=simulate(P,P.keep), B=simulate(P,0), H=P.horizon, L=A.last;
+  $("kpis").innerHTML =
+    kpi(`Cash at month ${H}`, fmtK(L.cash), `Started with ${fmtK(P.capital)}`, L.cash<0?"bad":"") +
+    kpi("Cash + value of pigs", fmtK(L.worth), `${fmtK(L.pigValue)} is in pigs`) +
+    kpi("Breeding sows at end", fmtN(L.sows), `Up from ${P.startSows} · ${fmtN(L.giltN)} gilts growing`) +
+    kpi("Operating profit", fmtK(A.profit), `Sales ${fmtK(A.rev)} − costs ${fmtK(A.cost)}`, A.profit<0?"bad":"good") +
+    kpi("Lowest cash point", fmtK(A.minCash), A.minM===0?"Right after set-up":`In month ${A.minM}`, A.minCash<0?"bad":"") +
+    kpi("Pigs sold", fmtN(A.sold), `${fmtN(A.weanSold)} weaners, ${fmtN(A.finSold)} finished`);
+  const usable=P.houseArea*0.75, pct=A.peakSpace/usable*100, al=[];
+  if(A.minCash<0){ const r=A.rows.find(r=>r.cash<0); al.push(`<span class="alert bad">Cash runs out in month ${r.m}: you need about ${fmtK(-A.minCash)} more, or sell more as weaners</span>`); }
+  else if(A.minCash<P.capital*0.1) al.push(`<span class="alert warn">Cash gets tight: lowest is ${fmtK(A.minCash)} in month ${A.minM}</span>`);
+  else al.push(`<span class="alert good">Cash never runs out over ${H} months</span>`);
+  al.push(A.payback?`<span class="alert good">All starting money back by month ${A.payback}</span>`:`<span class="alert warn">Starting money not fully back within ${H} months</span>`);
+  if(pct>100) al.push(`<span class="alert bad">House over capacity: needs ~${fmtN(A.peakSpace)} m² of ${fmtN(usable)} m² usable</span>`);
+  else if(pct>80) al.push(`<span class="alert warn">House ${Math.round(pct)}% full at peak: plan another pen</span>`);
+  $("alerts").innerHTML=al.join("");
+  $("spaceSub").textContent=`Peak space use ${fmtN(A.peakSpace)} m² of about ${fmtN(usable)} m² usable floor (75% of the house).`;
+  const scen=(name,S2,mine)=>`<div class="scen${mine?" mine":""}"><h3>${name}</h3>
+    <div class="row"><span>Cash at month ${H}</span><b>${fmtK(S2.last.cash)}</b></div>
+    <div class="row"><span>Value of pigs</span><b>${fmtK(S2.last.pigValue)}</b></div>
+    <div class="row"><span>Cash + pigs</span><b>${fmtK(S2.last.worth)}</b></div>
+    <div class="row"><span>Breeding sows</span><b>${fmtN(S2.last.sows)} (+${fmtN(S2.last.giltN)} gilts)</b></div>
+    <div class="row"><span>Lowest cash</span><b>${fmtK(S2.minCash)}</b></div></div>`;
+  $("compare").innerHTML=scen(`Your plan: keep ${P.keep}%`,A,true)+scen("Sell everything: keep 0%",B,false);
+  const dC=A.last.cash-B.last.cash, dW=A.last.worth-B.last.worth;
+  $("verdict").innerHTML = P.keep===0 ? "Move <b>Gilts kept for breeding</b> above 0% to compare." :
+    `Keeping ${P.keep}% of gilts leaves you <b>${fmtK(Math.abs(dC))} ${dC<0?"less":"more"} cash</b> but <b>${fmtK(Math.abs(dW))} ${dW>=0?"more":"less"} in cash + pigs</b> at month ${H}, with <b>${fmtN(A.last.sows-B.last.sows)} extra sows</b> earning from then on.`;
+  const [cc,hc,fc]=charts; const labels=A.rows.map(r=>r.m), ops=A.rows.slice(1);
+  if(cc){ cc.data.labels=labels; cc.data.datasets[0].data=A.rows.map(r=>r.cash); cc.data.datasets[1].data=B.rows.map(r=>r.cash); cc.update(); }
+  if(hc){ hc.data.labels=labels; ["sows","giltN","nursingPig","growN"].forEach((k,i)=>hc.data.datasets[i].data=A.rows.map(r=>Math.round(r[k]*10)/10)); hc.update(); }
+  if(fc){ fc.data.labels=ops.map(r=>r.m); fc.data.datasets[0].data=ops.map(r=>r.profit); fc.data.datasets[1].data=ops.map(r=>r.rev); fc.data.datasets[2].data=ops.map(r=>-r.cost); fc.update(); }
+  let yt=`<thead><tr><th>Year</th><th>Sales</th><th>Feed</th><th>Labour</th><th>AI, vet & transport</th><th>Profit</th><th>Cash at end</th><th>Sows</th></tr></thead><tbody>
+    <tr><td>Set-up (month 0)</td><td>–</td><td colspan="3">House, equipment and ${P.startSows} sows</td><td class="bad">${fmtK(-A.setup)}</td><td>${fmtK(A.rows[0].cash)}</td><td>${P.startSows}</td></tr>`;
+  for(let y=0;y*12<H;y++){ const rs=ops.filter(r=>r.m>y*12&&r.m<=(y+1)*12); if(!rs.length) break;
+    const s=k=>rs.reduce((a,r)=>a+r[k],0), e=rs[rs.length-1];
+    yt+=`<tr><td>Year ${y+1}${rs.length<12?` (${rs.length} mo)`:""}</td><td>${fmtK(s("rev"))}</td><td>${fmtK(s("feed"))}</td><td>${fmtK(s("labour"))}</td><td>${fmtK(s("ai")+s("vet")+s("transport"))}</td><td class="${s("profit")<0?"bad":"good"}">${fmtK(s("profit"))}</td><td>${fmtK(e.cash)}</td><td>${fmtN(e.sows)}</td></tr>`; }
+  $("yearTbl").innerHTML=yt+"</tbody>";
+}
+
+/* ================= SET-UP WIZARD ================= */
+let wizStep=0;
+const WIZ=[
+  {id:"welcome"},
+  {id:"money", eyebrow:"Starting out", q:"How much money do you have to start, and what will the set-up cost?", fields:["capital","building","equipment"]},
+  {id:"sows", eyebrow:"Your sows", q:"Tell me about your first sows.", fields:["startSows","sowCost","firstFarrow"], date:true},
+  {id:"prices", eyebrow:"Selling", q:"What do you expect to sell your pigs for?", fields:["weanerPrice","finisherPrice"]},
+  {id:"keep", eyebrow:"Growing your herd", q:"How many young females will you keep to breed?", help:"Like reinvesting interest: each gilt you keep becomes another sow in about 10 months.", key:"keep", opts:[[0,"Sell them all"],[10,"Keep 1 in 10"],[20,"Keep 1 in 5"],[30,"Keep 3 in 10"]]},
+  {id:"finish", eyebrow:"Weaners or finished pigs", q:"How many pigs will you grow to full size?", help:"Weaners bring quick cash. Finished pigs earn more each, but eat for about 4 more months.", key:"finish", opts:[[0,"Sell all as weaners"],[30,"Finish about a third"],[60,"Finish more than half"],[100,"Finish them all"]]},
+  {id:"costs", eyebrow:"Running costs", q:"What will it cost to run the farm each month?", fields:["feedSow","feedFinisher","wage"]},
+  {id:"ready"},
+];
+function viewSetup(){
+  const st=WIZ[wizStep], n=WIZ.length-2, stepNo=Math.min(Math.max(wizStep,1),n);
+  let body="";
+  if(st.id==="welcome"){
+    body=`<img class="hero-logo" src="lenmat-logo.png" alt="Lenmat Farms, Raised with care">
+      <h1 style="text-align:center">Plan your piggery</h1>
+      <p class="muted" style="text-align:center;margin:0;font-size:16px">Answer 6 quick questions. The app then projects your profit, cash and herd growth, and compares the plan with what really happens each month.</p>
+      <p class="muted" style="text-align:center;margin:0;font-size:13px">Every answer comes filled in with a typical Zambian figure. Change any you know better.</p>
+      <button class="btn primary block" id="wNext" type="button">Start</button>`;
+  } else if(st.id==="ready"){
+    const sim=simulate(P,P.keep);
+    body=`<div class="ready-head">
+        <span class="label" style="color:var(--on-forest)">Your ${P.horizon}-month plan</span>
+        <span>In ${P.horizon/12===1?"1 year":P.horizon/12+" years"} you could have</span>
+        <span class="big">${fmtK(sim.last.worth)}</span>
+        <span>in cash plus the value of your pigs</span></div>
+      <section class="card" style="gap:0;padding:4px 16px">
+        <div class="list-row"><span>Cash in the bank</span><b class="num">${fmtK(sim.last.cash)}</b></div>
+        <div class="list-row"><span>Breeding sows</span><b class="num">${P.startSows} → ${fmtN(sim.last.sows)}</b></div>
+        <div class="list-row"><span>Pigs sold</span><b class="num">${fmtN(sim.sold)}</b></div></section>
+      ${sim.minCash<0?`<div class="note-box"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--maize);flex-shrink:0"><path d="M3 17l6-6 4 4 8-8M3 21h18"/></svg><div><b class="warn">Cash dips to ${fmtK(sim.minCash)} in month ${sim.minM}</b><div class="muted" style="font-size:14px">Add about ${fmtK(Math.ceil(-sim.minCash/5000)*5000)} to your starting money, or sell the first litters as weaners.</div></div></div>`:""}
+      <div class="callout"><b>Next:</b> log each litter, sale and expense as it happens. The app compares them with this plan every month.</div>
+      <div class="wiz-nav"><button class="btn" id="wBack" type="button">Back</button><button class="btn primary" id="wDone" type="button">Go to my farm</button></div>`;
+  } else {
+    let inner="";
+    if(st.fields){
+      inner=`<div class="form-grid">${st.fields.map(k=>{const [id,l,hint,unit,,step]=LABEL[k]; return `<div class="field"><label for="w_${id}">${l}${hint?` <span style="font-weight:400">· ${hint}</span>`:""}</label><div class="inp">${unit==="K"?"<span>K</span>":""}<input id="w_${id}" data-k="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${P[id]}">${unit&&unit!=="K"?`<span>${unit}</span>`:""}</div></div>`;}).join("")}
+        ${st.date?`<div class="field"><label for="w_startDate">Date the sows arrive (month 0)</label><div class="inp"><input id="w_startDate" type="date" value="${P.startDate}"></div></div>`:""}</div>`;
+      if(st.id==="money"){ const setup=P.building+P.equipment+P.startSows*P.sowCost; inner+=`<p class="muted" id="wHint" style="margin:0;font-size:14px">With ${P.startSows} sows at ${fmtK(P.sowCost)}, set-up costs about ${fmtK(setup)}, leaving ${fmtK(P.capital-setup)} to run the farm.</p>`; }
+    } else {
+      inner=`<div class="choices">${st.opts.map(([v,l])=>{ const s=simulate({...P,[st.key]:v}, st.key==="keep"?v:P.keep);
+        const extra = st.key==="keep" ? `${fmtN(s.last.sows)} sows by month ${P.horizon} · ${fmtK(s.last.cash)} cash` : `${fmtK(s.last.cash)} cash by month ${P.horizon} · lowest ${fmtK(s.minCash)}`;
+        const rec = (st.key==="keep"&&v===10)||(st.key==="finish"&&v===60);
+        return `<button type="button" class="choice" data-v="${v}" aria-pressed="${P[st.key]===v}"><span style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${l}</b>${rec?'<span class="chip forest">Recommended</span>':""}</span><small>${extra}</small></button>`; }).join("")}</div>
+        <p class="muted" style="margin:0;font-size:13px">You can fine-tune this later with the sliders on the Plan screen.</p>`;
+    }
+    const s=simulate(P,P.keep);
+    body=`<span class="label" style="color:var(--forest)">${st.eyebrow}</span>
+      <h1>${st.q}</h1>${st.help?`<p class="muted" style="margin:0;font-size:16px">${st.help}</p>`:""}
+      ${inner}
+      <div class="note-box" style="justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">At month ${P.horizon}</span><b class="num warn" id="wLive">${fmtK(s.last.cash)} cash · ${fmtN(s.last.sows)} sows</b></div>
+      <div class="wiz-nav"><button class="btn" id="wBack" type="button">Back</button><button class="btn primary" id="wNext" type="button">Next</button></div>`;
+  }
+  $("view").innerHTML = `<div class="wiz">
+    ${st.id!=="welcome"&&st.id!=="ready"?`<div class="topbar"><div class="brand"><img src="lenmat-logo.png" alt="Lenmat Farms logo" style="display:block"><span class="muted" style="font-weight:600">Set-up · ${stepNo} of ${n}</span></div>${SETUP_DONE?`<a href="#home" class="linkbtn">Cancel</a>`:""}</div><div class="progress"><div style="width:${stepNo/n*100}%"></div></div>`:""}
+    ${body}</div>`;
+  const v=$("view");
+  const live=()=>{ const s=simulate(P,P.keep); const el=$("wLive"); if(el) el.textContent=`${fmtK(s.last.cash)} cash · ${fmtN(s.last.sows)} sows`;
+    const h=$("wHint"); if(h){ const setup=P.building+P.equipment+P.startSows*P.sowCost; h.textContent=`With ${P.startSows} sows at ${fmtK(P.sowCost)}, set-up costs about ${fmtK(setup)}, leaving ${fmtK(P.capital-setup)} to run the farm.`; } };
+  v.querySelectorAll("[data-k]").forEach(inp=>inp.addEventListener("input",()=>{ const x=parseFloat(inp.value); if(!isNaN(x)){ P[inp.dataset.k]=x; live(); } }));
+  const sd=$("w_startDate"); if(sd) sd.addEventListener("change",()=>{ if(sd.value) P.startDate=sd.value; });
+  v.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{ P[st.key]=+b.dataset.v; v.querySelectorAll(".choice").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); live(); }));
+  const go=d=>{ wizStep=Math.max(0,Math.min(WIZ.length-1,wizStep+d)); savePlan(); viewSetup(); window.scrollTo(0,0); };
+  if($("wNext")) $("wNext").addEventListener("click",()=>go(1));
+  if($("wBack")) $("wBack").addEventListener("click",()=>go(-1));
+  if($("wDone")) $("wDone").addEventListener("click",()=>{ SETUP_DONE=true; wizStep=0; savePlan(); location.hash="#home"; if(current!=="home") route(); });
+}
+
+/* ================= Start ================= */
+setTimeout(initStore, 0);
 </script>
