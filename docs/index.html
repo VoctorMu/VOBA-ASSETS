@@ -367,6 +367,7 @@ let P = {...DEFAULTS}, SETUP_DONE = false, EVENTS = [], SOWS = [];
 const LKEY = "lenmat-planner-v2";
 const OFFLINE = !!window.LENMAT_OFFLINE;
 const OFFLINE_URL = "https://voctormu.github.io/VOBA-ASSETS/";
+const APP_VERSION = "Version 5 · 3 Dec 2026";
 
 /* ================= Helpers ================= */
 const $ = id => document.getElementById(id);
@@ -770,7 +771,7 @@ async function ensureSows(){
 function syncText(){
   const t = S.mode==="db" ? (S.canEdit ? "Saved to your account. Syncs across phone, tablet and computer." : "View only. You can see this farm's records but not change them.")
     : OFFLINE ? "Offline app: saved on this device only. Make a backup each week." : "Saved on this device only.";
-  $("syncSide").textContent=t; return t;
+  $("syncSide").textContent=t+" "+APP_VERSION+"."; return t+" "+APP_VERSION+".";
 }
 async function saveFile(name, data, mime){
   if(S.dl){ try{ await S.dl.save({filename:name, data}); return true; }catch(e){ if(e && e.code!=="declined") toast("Couldn't save the file here."); return false; } }
